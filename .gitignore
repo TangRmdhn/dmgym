@@ -1,0 +1,11 @@
+node_modules/
+.python-sandbox/
+permission-recovery/
+Proposal*
+*.zip
+pip-build-tracker-*/
+pip-ephem-wheel-cache-*/
+pip-install-*/
+pip-target-*/
+pip-unpack-*/
+*.log

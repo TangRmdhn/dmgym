@@ -1,0 +1,129 @@
+/* DM Fitness concept — Direction A: charcoal shell, warm canvas, restrained gold. */
+:root {
+  color-scheme: light;
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --brand-950: #0d1012;
+  --brand-900: #171a1b;
+  --brand-800: #24272a;
+  --brand-700: #383c3f;
+  --gold-500: #f4c928;
+  --gold-600: #d9ae12;
+  --gold-700: #a8870b;
+  --gold-100: #fff5cc;
+
+  --canvas: #f4f3ef;
+  --surface: #ffffff;
+  --surface-muted: #f8f7f3;
+  --text-950: #202326;
+  --text-700: #454a4e;
+  --text-600: #62676b;
+  --text-500: #777d80;
+  --text-inverse: #f8f7f2;
+  --line: #e6e4dd;
+  --line-strong: #d6d4cc;
+
+  --success-700: #28744f;
+  --success-100: #e5f3e9;
+  --warning-700: #8a4a0e;
+  --warning-100: #fff0d9;
+  --danger-700: #a9322d;
+  --danger-100: #fde9e7;
+  --info-700: #315f91;
+  --info-100: #e8f1fb;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  --radius-sm: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-dialog: 16px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgb(20 22 20 / 4%), 0 8px 24px rgb(20 22 20 / 3%);
+  --shadow-popover: 0 12px 36px rgb(13 16 18 / 16%);
+  --focus-ring: 0 0 0 3px rgb(244 201 40 / 35%);
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.375rem;
+  --font-size-2xl: 1.75rem;
+  --font-size-display: clamp(2rem, 3vw, 2.5rem);
+
+  --control-height: 44px;
+  --button-height: 42px;
+  --table-row-height: 52px;
+  --sidebar-width: 248px;
+  --transition-fast: 150ms ease;
+  --font-size-body: 1rem;
+  --content-max-width: 1600px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color: var(--text-950);
+  background: var(--canvas);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-600);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: var(--brand-950);
+  background: var(--gold-500);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

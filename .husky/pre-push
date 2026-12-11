@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+branch=$(git rev-parse --abbrev-ref HEAD)
+if git show-ref --verify --quiet "refs/remotes/origin/$branch"; then
+  npx lint-staged --diff="origin/$branch...HEAD"
+else
+  npx lint-staged --diff="HEAD^...HEAD" || npx lint-staged
+fi
+
+npm run bump
