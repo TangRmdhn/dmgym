@@ -5,6 +5,9 @@
   "description": "Static operational wireframe for DM Gym",
   "scripts": {
     "prepare": "husky",
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "lint": "eslint .",
     "test": "node --check app.js && node --test tests/wireframe.test.cjs",
     "bump": "node scripts/bump-version.mjs"
   },
