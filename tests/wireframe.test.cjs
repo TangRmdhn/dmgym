@@ -34,8 +34,9 @@ function createElement(id) {
     removeAttribute(name) {
       delete this.attributes[name];
     },
-    focus() {
+    focus(options) {
       this.focused = true;
+      this.focusOptions = options;
     },
     showModal() {
       this.open = true;
@@ -137,7 +138,13 @@ function loadApplication() {
     location: { hash: "" },
   };
   vm.runInNewContext(source, context, { filename: "app.js" });
-  return { context, elements, views, getSelectedView: () => selectedView };
+  return {
+    context,
+    elements,
+    views,
+    getSelectedView: () => selectedView,
+    members: vm.runInContext("members", context),
+  };
 }
 
 test("dashboard navigation marks the current destination and focuses it", () => {
@@ -147,6 +154,7 @@ test("dashboard navigation marks the current destination and focuses it", () => 
   assert.equal(activeLink.attributes["aria-current"], "page");
   assert.equal(getSelectedView().id, "view-checkin");
   assert.equal(getSelectedView().focused, true);
+  assert.equal(getSelectedView().focusOptions.preventScroll, true);
 });
 
 test("schedule renders a filtered mobile agenda for each matching class day", () => {
@@ -186,4 +194,12 @@ test("membership expiry dates parse Indonesian month abbreviations", () => {
     context.parseIndonesianDate("9 Des 2026").toISOString(),
     "2026-12-09T00:00:00.000Z",
   );
+});
+
+test("new member IDs increment sequentially", () => {
+  const { context, members } = loadApplication();
+
+  assert.equal(context.nextMemberId(), "DM-00915");
+  members.unshift({ id: context.nextMemberId() });
+  assert.equal(context.nextMemberId(), "DM-00916");
 });

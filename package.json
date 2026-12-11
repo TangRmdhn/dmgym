@@ -8,7 +8,7 @@
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",
     "lint": "eslint .",
-    "test": "node --check app.js && node --test tests/wireframe.test.cjs",
+    "test": "node --check app.js && node --test tests/wireframe.test.cjs tests/copy.test.cjs",
     "bump": "node scripts/bump-version.mjs"
   },
   "devDependencies": {

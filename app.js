@@ -2,6 +2,7 @@
 
 const members = [
   {
+    id: "DM-00841",
     name: "Nadia Putri",
     phone: "0812-3456-7810",
     plan: "Membership bulanan",
@@ -10,6 +11,7 @@ const members = [
     status: "Segera habis",
   },
   {
+    id: "DM-00726",
     name: "Raka Mahendra",
     phone: "0813-2456-1182",
     plan: "Membership 3 bulan",
@@ -18,6 +20,7 @@ const members = [
     status: "Segera habis",
   },
   {
+    id: "DM-00914",
     name: "Sarah Amelia",
     phone: "0812-9012-3388",
     plan: "Membership bulanan",
@@ -26,6 +29,7 @@ const members = [
     status: "Aktif",
   },
   {
+    id: "DM-00653",
     name: "Dimas Prakoso",
     phone: "0815-8877-2011",
     plan: "All-branch tahunan",
@@ -34,6 +38,7 @@ const members = [
     status: "Aktif",
   },
   {
+    id: "DM-00598",
     name: "Siti Ananda",
     phone: "0812-7771-2440",
     plan: "All-branch tahunan",
@@ -42,6 +47,7 @@ const members = [
     status: "Segera habis",
   },
   {
+    id: "DM-00472",
     name: "Bima Saputra",
     phone: "0819-2345-9123",
     plan: "Membership bulanan",
@@ -50,6 +56,7 @@ const members = [
     status: "Expired",
   },
   {
+    id: "DM-00388",
     name: "Maya Lestari",
     phone: "0812-6334-1230",
     plan: "Membership 3 bulan",
@@ -58,6 +65,7 @@ const members = [
     status: "Aktif",
   },
   {
+    id: "DM-00251",
     name: "Fajar Nugroho",
     phone: "0813-5690-4512",
     plan: "Membership bulanan",
@@ -71,29 +79,44 @@ const products = [
     name: "Membership Bulanan",
     category: "Membership",
     price: 450000,
-    icon: "♙",
+    icon: "icon-id-card",
     durationMonths: 1,
   },
   {
     name: "Membership 3 Bulan",
     category: "Membership",
     price: 1200000,
-    icon: "♙",
+    icon: "icon-id-card",
     durationMonths: 3,
   },
   {
     name: "All-Branch Tahunan",
     category: "Membership",
     price: 4200000,
-    icon: "✦",
+    icon: "icon-id-card",
     durationMonths: 12,
   },
-  { name: "Personal Training", category: "Kelas", price: 250000, icon: "◎" },
-  { name: "Tiket Zumba", category: "Kelas", price: 75000, icon: "♫" },
-  { name: "Botol Shaker", category: "Produk", price: 85000, icon: "◒" },
-  { name: "Handuk Gym", category: "Produk", price: 65000, icon: "▤" },
-  { name: "Protein Bar", category: "Produk", price: 35000, icon: "▰" },
-  { name: "Tiket Yoga Flow", category: "Kelas", price: 80000, icon: "◉" },
+  {
+    name: "Personal Training",
+    category: "Kelas",
+    price: 250000,
+    icon: "icon-dumbbell",
+  },
+  { name: "Tiket Zumba", category: "Kelas", price: 75000, icon: "icon-ticket" },
+  {
+    name: "Botol Shaker",
+    category: "Produk",
+    price: 85000,
+    icon: "icon-bottle",
+  },
+  { name: "Handuk Gym", category: "Produk", price: 65000, icon: "icon-box" },
+  { name: "Protein Bar", category: "Produk", price: 35000, icon: "icon-box" },
+  {
+    name: "Tiket Yoga Flow",
+    category: "Kelas",
+    price: 80000,
+    icon: "icon-ticket",
+  },
 ];
 const checkins = [
   {
@@ -225,7 +248,7 @@ const schedule = [
 ];
 const revenuePeriods = {
   30: {
-    change: "↗ 6,2%",
+    change: "6,2%",
     labels: [
       "10 Nov",
       "15 Nov",
@@ -241,7 +264,7 @@ const revenuePeriods = {
       "M0 155C40 140 62 162 103 143S170 151 207 130S267 151 307 126S370 139 410 118S470 145 510 111S570 132 610 101S675 121 720 92",
   },
   7: {
-    change: "↗ 3,4%",
+    change: "3,4%",
     labels: ["3 Des", "4 Des", "5 Des", "6 Des", "7 Des", "8 Des", "9 Des"],
     values: ["Rp 0", "Rp 1 jt", "Rp 2 jt", "Rp 3 jt", "Rp 4 jt"],
     line: "M0 176C45 160 68 170 120 138S195 155 240 116S315 129 360 105S430 116 480 76S560 98 610 61S675 75 720 34",
@@ -249,7 +272,7 @@ const revenuePeriods = {
       "M0 183C48 174 78 177 124 159S202 168 251 141S330 151 377 129S450 136 499 112S575 125 625 96S681 108 720 82",
   },
   12: {
-    change: "↗ 9,1%",
+    change: "9,1%",
     labels: ["Jan", "Mar", "Mei", "Jul", "Sep", "Nov", "Des"],
     values: ["Rp 0", "Rp 10 jt", "Rp 20 jt", "Rp 30 jt", "Rp 40 jt"],
     line: "M0 178C48 166 72 150 120 157S195 130 240 137S315 102 360 119S430 81 480 94S555 68 600 76S672 48 720 34",
@@ -260,7 +283,7 @@ const revenuePeriods = {
 const reportPeriods = {
   "2026-12": {
     total: 128.4,
-    change: "↗ 12,8% vs bulan lalu",
+    change: "12,8% vs bulan lalu",
     branches: [42.8, 46.2, 39.4],
     categories: [98.2, 18.4, 11.8],
     operations: [2461, 86, 214, 128],
@@ -268,7 +291,7 @@ const reportPeriods = {
   },
   "2026-11": {
     total: 113.8,
-    change: "↗ 8,6% vs bulan lalu",
+    change: "8,6% vs bulan lalu",
     branches: [40.3, 41.5, 32],
     categories: [87.1, 16.3, 10.4],
     operations: [2312, 79, 198, 119],
@@ -297,6 +320,14 @@ function escapeHtml(value) {
       ],
   );
 }
+function icon(name, size) {
+  const extra = size ? ` icon--${size}` : "";
+  return `<svg class="icon${extra}" aria-hidden="true"><use href="#${name}"></use></svg>`;
+}
+function changeMarkup(value, negative) {
+  const arrow = negative ? "icon-arrow-down-right" : "icon-arrow-up-right";
+  return `${icon(arrow, "sm")} ${String(value).replace(/^[+-]/, "")}`;
+}
 function showToast(message) {
   const toast = document.getElementById("toast");
   toast.textContent = message;
@@ -323,7 +354,7 @@ function navigate(viewName) {
   document.getElementById("crumb").textContent = view.dataset.title;
   if (viewName === "reports") renderReport();
   history.replaceState(null, "", `#${viewName}`);
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: "auto" });
 }
 function memberStatusClass(status) {
   if (status === "Aktif") return "active";
@@ -338,9 +369,10 @@ function renderMembers() {
   const selectedStatus = document.getElementById("member-filter").value;
   const selectedPlan = document.getElementById("member-plan-filter").value;
   const filtered = members.filter((member) => {
-    const matchesQuery = `${member.name} ${member.phone} ${member.plan}`
-      .toLocaleLowerCase("id")
-      .includes(query);
+    const matchesQuery =
+      `${member.name} ${member.phone} ${member.plan} ${member.id}`
+        .toLocaleLowerCase("id")
+        .includes(query);
     const matchesStatus =
       selectedStatus === "all" || member.status === selectedStatus;
     const matchesPlan =
@@ -351,7 +383,7 @@ function renderMembers() {
   document.getElementById("member-rows").innerHTML = filtered
     .map(
       (member) =>
-        `<tr><td><b>${escapeHtml(member.name)}</b><small class="cell-sub">${escapeHtml(member.phone)}</small></td><td>${escapeHtml(member.phone)}</td><td>${escapeHtml(member.plan)}</td><td>${escapeHtml(member.joined)}</td><td>${escapeHtml(member.expires)}</td><td><span class="badge ${memberStatusClass(member.status)}">${escapeHtml(member.status)}</span></td><td><button class="text-button member-detail" aria-label="Lihat detail ${escapeHtml(member.name)} (simulasi)" data-toast="Detail ${escapeHtml(member.name)} · simulasi">•••</button></td></tr>`,
+        `<tr><td><b>${escapeHtml(member.name)}</b><small class="cell-sub">${escapeHtml(member.id)}</small></td><td>${escapeHtml(member.phone)}</td><td>${escapeHtml(member.plan)}</td><td>${escapeHtml(member.joined)}</td><td>${escapeHtml(member.expires)}</td><td><span class="badge ${memberStatusClass(member.status)}">${escapeHtml(member.status)}</span></td><td><button class="text-button member-detail" aria-label="Lihat detail ${escapeHtml(member.name)} (simulasi)" data-toast="Detail ${escapeHtml(member.name)} · simulasi">${icon("icon-more")}</button></td></tr>`,
     )
     .join("");
   document
@@ -367,7 +399,9 @@ function renderRevenueChart() {
   document
     .querySelector(".chart .prev-line")
     .setAttribute("d", period.previous);
-  document.getElementById("chart-change").textContent = period.change;
+  document.getElementById("chart-change").innerHTML = changeMarkup(
+    period.change,
+  );
   document.getElementById("chart-ylabels").innerHTML = period.values
     .map((value) => `<span>${value}</span>`)
     .reverse()
@@ -394,15 +428,19 @@ function renderReport() {
 
   document.getElementById("report-total-revenue").textContent =
     `Rp ${period.total.toFixed(1).replace(".", ",")} jt`;
-  document.getElementById("report-revenue-change").textContent = period.change;
+  document.getElementById("report-revenue-change").innerHTML = changeMarkup(
+    period.change,
+  );
   document.getElementById("report-new-members").textContent =
     newMembers.toLocaleString("id-ID");
-  document.getElementById("report-members-change").textContent =
-    `${formatChange(newMembers, previousNewMembers)} vs bulan lalu`;
+  const membersChange = formatChange(newMembers, previousNewMembers);
+  document.getElementById("report-members-change").innerHTML =
+    `${changeMarkup(membersChange.value, membersChange.negative)} vs bulan lalu`;
   document.getElementById("report-total-visits").textContent =
     checkins.toLocaleString("id-ID");
-  document.getElementById("report-visits-change").textContent =
-    `${formatChange(checkins, previousCheckins)} vs bulan lalu`;
+  const visitsChange = formatChange(checkins, previousCheckins);
+  document.getElementById("report-visits-change").innerHTML =
+    `${changeMarkup(visitsChange.value, visitsChange.negative)} vs bulan lalu`;
   document.getElementById("report-average-sale").textContent =
     `Rp ${Math.round((period.total * 1000000) / transactionCount / 1000)} rb`;
   document.getElementById("report-transaction-count").textContent =
@@ -436,8 +474,10 @@ function renderReport() {
 
 function formatChange(current, previous) {
   const percentage = ((current - previous) / previous) * 100;
-  const arrow = percentage >= 0 ? "↗" : "↘";
-  return `${arrow} ${Math.abs(percentage).toFixed(1).replace(".", ",")}%`;
+  return {
+    value: `${Math.abs(percentage).toFixed(1).replace(".", ",")}%`,
+    negative: percentage < 0,
+  };
 }
 
 function openMobileNavigation() {
@@ -538,7 +578,7 @@ function renderCheckinLog() {
 function recordCheckin(name) {
   const member = members.find((person) => person.name === name);
   if (!member || member.status === "Expired") {
-    showToast("Membership expired — perpanjang membership sebelum check-in.");
+    showToast("Membership expired. Perpanjang membership sebelum check-in.");
     return;
   }
   const now = new Intl.DateTimeFormat("id-ID", {
@@ -552,7 +592,7 @@ function recordCheckin(name) {
   document.getElementById("check-summary-count").textContent =
     document.getElementById("checkin-total").textContent;
   document.getElementById("checkin-results").innerHTML =
-    `<div class="result-card"><b class="avatar gold">✓</b><span><strong>${escapeHtml(name)} berhasil check-in</strong><small>${now} · Cabang Veteran</small></span><span class="badge active">Tercatat</span></div>`;
+    `<div class="result-card"><b class="avatar gold">${icon("icon-check")}</b><span><strong>${escapeHtml(name)} berhasil check-in</strong><small>${now} · Cabang Veteran</small></span><span class="badge active">Tercatat</span></div>`;
   renderCheckinLog();
   showToast(`${name} berhasil check-in dan tercatat di data demo.`);
 }
@@ -569,7 +609,7 @@ function renderProducts() {
   document.getElementById("product-grid").innerHTML = filtered
     .map(
       (product, index) =>
-        `<button class="product-card" data-product="${products.indexOf(product)}"><span class="product-symbol">${product.icon}</span><strong>${escapeHtml(product.name)}</strong><small>${rupiah(product.price)}</small></button>`,
+        `<button class="product-card" data-product="${products.indexOf(product)}"><span class="product-symbol">${icon(product.icon)}</span><strong>${escapeHtml(product.name)}</strong><small>${rupiah(product.price)}</small></button>`,
     )
     .join("");
 }
@@ -661,7 +701,7 @@ function updateCart() {
     ? entries
         .map(
           ([index, quantity]) =>
-            `<div class="cart-item"><span><strong>${escapeHtml(products[index].name)}</strong><small>${rupiah(products[index].price)} / item</small></span><span class="quantity"><button data-quantity="${index}" data-change="-1" aria-label="Kurangi">−</button><b>${quantity}</b><button data-quantity="${index}" data-change="1" aria-label="Tambah">+</button></span><strong>${rupiah(products[index].price * quantity)}</strong></div>`,
+            `<div class="cart-item"><span><strong>${escapeHtml(products[index].name)}</strong><small>${rupiah(products[index].price)} / item</small></span><span class="quantity"><button data-quantity="${index}" data-change="-1" aria-label="Kurangi">${icon("icon-minus", "sm")}</button><b>${quantity}</b><button data-quantity="${index}" data-change="1" aria-label="Tambah">${icon("icon-plus", "sm")}</button></span><strong>${rupiah(products[index].price * quantity)}</strong></div>`,
         )
         .join("")
     : '<div class="cart-empty">Keranjang masih kosong.<small>Pilih produk untuk memulai.</small></div>';
@@ -851,7 +891,7 @@ function formatDate(date, options) {
 function renderSchedule() {
   const days = getWeekDates(weekOffset);
   document.getElementById("week-label").textContent =
-    `${formatDate(days[0], { day: "numeric" })}–${formatDate(days[6], { day: "numeric", month: "long", year: "numeric" })}`;
+    `${formatDate(days[0], { day: "numeric" })}-${formatDate(days[6], { day: "numeric", month: "long", year: "numeric" })}`;
   const filter = document.getElementById("class-filter").value;
   document.getElementById("calendar").innerHTML = renderCalendar(days, filter);
   document.getElementById("schedule-agenda").innerHTML = renderAgenda(
@@ -867,10 +907,13 @@ function renderCalendar(days, filter) {
     )
     .join("");
   const rows = schedule
-    .map(
-      ([time, classes], rowIndex) =>
-        `<div class="calendar-cell">${time}</div>${classes.map((entry, index) => renderCalendarCell(entry, filter, rowIndex, index)).join("")}`,
-    )
+    .map(([time, classes], rowIndex) => {
+      const cells = Array.from(
+        { length: 7 },
+        (_, dayIndex) => classes[dayIndex] || "",
+      );
+      return `<div class="calendar-cell">${time}</div>${cells.map((entry, dayIndex) => renderCalendarCell(entry, filter, rowIndex, dayIndex)).join("")}`;
+    })
     .join("");
   return (
     '<div class="calendar-cell calendar-head">WAKTU</div>' + headings + rows
@@ -905,6 +948,14 @@ function renderAgenda(days, filter) {
       .join("") || '<p class="empty show">Tidak ada kelas pada filter ini.</p>'
   );
 }
+function nextMemberId() {
+  const lastId = members.reduce(
+    (highest, member) =>
+      Math.max(highest, Number(member.id?.replace(/\D/g, "")) || 0),
+    0,
+  );
+  return `DM-${String(lastId + 1).padStart(5, "0")}`;
+}
 function addMember(form) {
   const formData = new FormData(form);
   const fullName = String(formData.get("name")).trim();
@@ -923,6 +974,7 @@ function addMember(form) {
     return false;
   }
   const newMember = {
+    id: nextMemberId(),
     name: fullName,
     phone,
     email: String(formData.get("email")).trim(),

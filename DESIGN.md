@@ -1,6 +1,6 @@
 # DM Fitness UI design rules
 
-Status: exploratory system for the static operational wireframe. Brand colors are sampled visually from user-provided DM Fitness material, not an approved brand guide.
+Status: working system for the static operational wireframe. Tokens live in [`assets/tokens.css`](assets/tokens.css). Brand colors are sampled visually from user-provided DM Fitness material, not an approved brand guide.
 
 ## Product and people
 
@@ -10,24 +10,46 @@ Status: exploratory system for the static operational wireframe. Brand colors ar
 - Desktop/tablet is the primary admin surface; trainer schedules must also work on phones.
 - All people, memberships, transactions, attendance and figures are demo data. No payment, QR scan, WhatsApp or backend is connected.
 
-## Visual direction
+## Visual direction: Ink & Steel
 
-Use sport-premium, not a literal promotional poster: charcoal navigation and warm light work area, with gold reserved for primary actions and selected states. Keep analytics and operational tables calm and readable.
+A working console, not a promotional poster. Cool neutral canvas, ink shell, thin rules instead of floating cards, and one accent.
 
-- Brand shell: `#0D1012`; secondary dark surface: `#171A1B`.
-- Canvas: `#F4F3EF`; cards: `#FFFFFF`.
-- Gold action: `#F4C928` with charcoal text; deeper hover gold: `#D9AE12`.
-- Main text: `#202326`; secondary text: `#62676B`; separators: `#E6E4DD`.
-- Semantic success, warning, danger and info colors are distinct from the brand accent. Always pair status color with text.
-- Do not use bright gold for small text on white. Avoid glow, decorative gradients, emoji/glyph icons as controls, and repeated uniform KPI-card grids.
+- Structure is carried by 1px borders and surface changes, not by drop shadows. Shadows are reserved for overlays (dialog, toast).
+- Primary actions are solid ink (`#12181C`) with white text. Gold is never used as small text on white; it marks active navigation, brand marks, and keylines only.
+- No hover lift, no backdrop blur, no decorative gradients. State changes are background, border and color only.
+- No emoji and no text-glyph icons. Every icon is a stroked SVG symbol from the inline sprite. No em or en dashes in UI copy.
+
+### Palette
+
+| Role           | Token             | Value     |
+| -------------- | ----------------- | --------- |
+| Shell          | `--brand-950`     | `#0F1417` |
+| Shell raised   | `--brand-900`     | `#171E22` |
+| Shell border   | `--brand-border`  | `#2A3338` |
+| Gold accent    | `--gold-500`      | `#D9A316` |
+| Gold on light  | `--gold-text`     | `#7A5B00` |
+| Canvas         | `--canvas`        | `#F3F4F5` |
+| Surface        | `--surface`       | `#FFFFFF` |
+| Muted surface  | `--surface-muted` | `#F7F8F9` |
+| Primary action | `--action`        | `#12181C` |
+| Text primary   | `--text-950`      | `#12181C` |
+| Text secondary | `--text-700`      | `#3F464C` |
+| Text muted     | `--text-600`      | `#5C646B` |
+| Line           | `--line`          | `#E1E4E7` |
+| Line strong    | `--line-strong`   | `#C8CFD4` |
+
+Semantic states: success `#1C6142` on `#E9F2EC`, warning `#7A4E10` on `#FBF1E1`, danger `#93312C` on `#FAEAE8`, info `#2A5478` on `#EAF1F7`. Always pair status color with text.
 
 ## Typography and layout
 
-- Use Plus Jakarta Sans when locally available, with a system sans-serif fallback; never depend on a network font for the demo.
-- Body text is 16px; smaller supporting labels should remain comfortably readable.
-- Use a 4px spacing base: 4, 8, 12, 16, 20, 24, 32, 40px.
-- Control radius 8px, card radius 12px, dialog radius 16px.
-- Inputs and buttons have at least 44px hit height; table rows at least 52px.
+- Plus Jakarta Sans when locally available, with a system sans-serif fallback; never depend on a network font for the demo.
+- Body 14px. Scale: 11px labels, 12px helper, 13px control/table, 14px body, 15px panel title, 20-28px page and metric figures.
+- Numeric columns, KPI values and dates use `font-variant-numeric: tabular-nums`.
+- Uppercase micro-labels are limited to 11px with `0.06em` tracking; never use them for body copy.
+- 4px spacing base: 4, 8, 12, 16, 20, 24, 32, 40, 48px. Panel padding 14-16px, section gap 16px.
+- Radius: 4px chips, 6px controls, 8px cards, 12px dialog. No pill-shaped controls.
+- Controls are 40px high, table rows 48px, topbar 56px, sidebar 236px, content max 1440px.
+- Hit targets stay at least 36px for compact icon actions and 40px for primary controls.
 - Establish one clear heading and one primary action per view. Put task actions before secondary charts.
 - On narrow screens, convert calendar schedules to an agenda/list and keep primary actions reachable without horizontal page scrolling.
 
@@ -35,7 +57,7 @@ Use sport-premium, not a literal promotional poster: charcoal navigation and war
 
 - Mark every simulated or unavailable action before and after interaction. Never label sample data as live.
 - Give each control an explicit label; use landmark names, `aria-current` for active navigation, table header scopes, and dialog labels.
-- Keep keyboard focus visible with a 2px outline and offset; do not remove outlines without an equivalent focus style.
+- Keep keyboard focus visible with a 2px outline and offset; focus inside the ink shell uses a gold outline.
 - Color is never the only carrier of status. Preserve reduced-motion preferences.
 - Search, empty, no-result, disabled, success and unavailable states use concise, specific feedback.
 - A placeholder-looking element must either work or be visibly marked as unavailable/demo-only.
@@ -46,4 +68,4 @@ This system and wireframe are a concept. The brand palette is an estimate from s
 
 ## Reference
 
-See [`design-directions.md`](design-directions.md) for alternatives, token rationale and screen inventory.
+See [`design-directions.md`](design-directions.md) for alternatives and decision history. Component samples live in [`assets/asset-preview.html`](assets/asset-preview.html).

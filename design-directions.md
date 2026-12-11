@@ -1,6 +1,6 @@
-# DM Gym — Arah Desain Wireframe
+# DM Fitness: Riwayat Arah Desain
 
-Dokumen ini membandingkan tiga kemungkinan visual untuk prototype HTML statis. Setelah menerima screenshot brand, arah **A (sport-premium)** diperbarui untuk mengambil warna dan nuansa yang tampak pada materi DM Fitness. Ini tetap eksplorasi, bukan brand guideline resmi.
+Dokumen ini adalah catatan eksplorasi awal dan bukan spesifikasi visual terkini. Arah A/B/C dan rekomendasi di bawah telah digantikan oleh sistem **Ink & Steel**. Untuk aturan yang berlaku, gunakan [`DESIGN.md`](DESIGN.md) dan token di [`assets/tokens.css`](assets/tokens.css). Palet tetap konsep, bukan brand guideline resmi.
 
 ## Konteks produk
 
@@ -23,7 +23,7 @@ Screenshot akun/post Instagram yang dikirim pengguna menunjukkan pola visual yan
 
 **Kesimpulan eksplorasi:** jangan gunakan lime/teal sebagai aksen brand. Palet konsep diperbarui ke charcoal + gold/yellow + warm white. Status aktif/peringatan/error tetap memakai warna semantik terpisah agar mudah dipahami.
 
-## Arah A — DM Fitness sport-premium (paling sesuai dengan screenshot)
+## Arah A historis — DM Fitness sport-premium (paling sesuai dengan screenshot)
 
 **Kepribadian:** kuat, energik, premium, berkarakter gym. Sidebar gelap mengikat identitas; area kerja tetap terang agar tabel dan angka mudah dibaca.
 
@@ -71,7 +71,7 @@ Screenshot akun/post Instagram yang dikirim pengguna menunjukkan pola visual yan
 
 Dashboard menggunakan sidebar charcoal dan kanvas warm white. Di header terdapat judul halaman, pilihan cabang, tanggal/konteks, dan avatar pengguna. Isi utama mengutamakan aktivitas yang harus dilakukan staf/owner: ringkasan operasional, kelas hari ini, member yang segera jatuh tempo, dan check-in terbaru. Hindari dashboard penuh kartu KPI yang seragam.
 
-## Arah B — Clean enterprise dengan aksen gold
+## Arah B historis — Clean enterprise dengan aksen gold
 
 **Kepribadian:** lebih ringan dan corporate; struktur yang sama, sidebar charcoal, tetapi emas dipakai lebih hemat (tombol utama dan detail brand saja). Cocok jika calon klien menginginkan sistem admin yang lebih tenang daripada visual promosi Instagram.
 
@@ -81,7 +81,7 @@ Dashboard menggunakan sidebar charcoal dan kanvas warm white. Di header terdapat
 - Tipografi Plus Jakarta Sans, tabel rapat tapi tetap lega.
 - Risiko: apabila emas terlalu hemat dan tidak ada detail khas lain, kesan bisa kembali seperti dashboard SaaS generik.
 
-## Arah C — Dark mode menyeluruh
+## Arah C historis — Dark mode menyeluruh
 
 **Kepribadian:** paling dekat dengan visual konten Instagram/poster gym.
 
@@ -90,7 +90,7 @@ Dashboard menggunakan sidebar charcoal dan kanvas warm white. Di header terdapat
 - Cocok sebagai tampilan layar promo/monitor atau alternatif tema gelap.
 - Risiko utama: tabel panjang, pencatatan transaksi, dan kerja resepsionis berjam-jam dapat lebih melelahkan; tidak saya rekomendasikan sebagai default sebelum diuji.
 
-## Rekomendasi
+## Rekomendasi awal, sudah digantikan
 
 Mulai dari **A: sidebar gelap + konten terang + gold/yellow sebagai aksi utama**. Ini menangkap identitas yang tampak di screenshot tanpa meniru poster promosi secara mentah. Pertahankan kontras dan keterbacaan tabel seperti sistem enterprise. C dapat dipertimbangkan sebagai tema alternatif nanti, bukan default tahap pertama.
 
@@ -126,4 +126,4 @@ Mulai dari **A: sidebar gelap + konten terang + gold/yellow sebagai aksi utama**
 
 ## Status
 
-**Wireframe HTML statis telah diimplementasikan dengan arah A (sport-premium) sebagai dasar. Arah B/C tetap alternatif untuk dibandingkan; identitas warna masih eksplorasi dan perlu divalidasi terhadap panduan resmi.**
+**Historis:** prototipe awal memakai pendekatan sport-premium. Implementasi saat ini memakai Ink & Steel: aksi solid ink, gold dibatasi untuk status aktif dan keyline, bentuk lebih rapat, serta garis tipis menggantikan elevasi kartu. Rujuk [`DESIGN.md`](DESIGN.md) untuk keputusan aktif.

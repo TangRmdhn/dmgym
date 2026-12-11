@@ -1,4 +1,4 @@
-# DM Gym — Wireframe Operasional
+# DM Fitness: Wireframe Operasional
 
 Wireframe statis berbahasa Indonesia untuk operasional gym multi-cabang. Antarmuka mencakup dashboard, member, check-in, POS, jadwal kelas, laporan, dan pengaturan.
 
@@ -8,12 +8,23 @@ Semua nama, transaksi, jadwal, dan angka di halaman adalah data simulasi. Tidak 
 
 ## Menjalankan lokal
 
-Buka `index.html` di browser, atau jalankan server statis dari folder ini. Untuk menjalankan tes:
-
 ```sh
 npm ci
-npm test
+npm run dev
 ```
+
+`npm run dev` menjalankan server statis tanpa dependency di `http://127.0.0.1:4173/`. `index.html` juga dapat dibuka langsung dari filesystem karena sprite ikon ditanam di halaman.
+
+Perintah lain:
+
+```sh
+npm test    # node --test, termasuk guard copy dan ikon
+npm run lint
+```
+
+## Sistem visual
+
+Arah visual "Ink & Steel": shell ink, kanvas netral dingin, garis tipis sebagai struktur, aksi utama solid ink, dan gold hanya untuk status aktif. Token ada di `assets/tokens.css`, komponen di `assets/components.css`, dan aturan lengkap di [`DESIGN.md`](DESIGN.md). Katalog komponen dapat dibuka di `assets/asset-preview.html`. [`design-directions.md`](design-directions.md) adalah catatan historis yang digantikan sistem aktif.
 
 ## GitHub Pages
 

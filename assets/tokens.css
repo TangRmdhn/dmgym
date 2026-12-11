@@ -1,41 +1,94 @@
-/* DM Fitness concept — Direction A: charcoal shell, warm canvas, restrained gold. */
+/* DM Fitness concept, Ink & Steel: ink console with a gold keyline accent.
+   One accent only. Gold marks active state and brand; ink carries the primary action. */
 :root {
   color-scheme: light;
-  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --brand-950: #0d1012;
-  --brand-900: #171a1b;
-  --brand-800: #24272a;
-  --brand-700: #383c3f;
-  --gold-500: #f4c928;
-  --gold-600: #d9ae12;
-  --gold-700: #a8870b;
-  --gold-100: #fff5cc;
+  /* Shell */
+  --brand-950: #0f1417;
+  --brand-900: #171e22;
+  --brand-800: #232b30;
+  --brand-700: #38434a;
 
-  --canvas: #f4f3ef;
+  /* Brand accent: fills and keylines only, never small text on white */
+  --gold-500: #d9a316;
+  --gold-600: #b98508;
+  --gold-700: #7a5b00;
+  --gold-300: #e8c25c;
+  --gold-100: #faf1d8;
+
+  /* Neutral surfaces */
+  --canvas: #f3f4f5;
   --surface: #ffffff;
-  --surface-muted: #f8f7f3;
-  --text-950: #202326;
-  --text-700: #454a4e;
-  --text-600: #62676b;
-  --text-500: #777d80;
-  --text-inverse: #f8f7f2;
-  --line: #e6e4dd;
-  --line-strong: #d6d4cc;
+  --surface-muted: #f7f8f9;
+  --surface-sunken: #eef0f2;
 
-  --success-700: #28744f;
-  --success-100: #e5f3e9;
-  --warning-700: #8a4a0e;
-  --warning-100: #fff0d9;
-  --danger-700: #a9322d;
-  --danger-100: #fde9e7;
-  --info-700: #315f91;
-  --info-100: #e8f1fb;
+  /* Text */
+  --text-950: #12181c;
+  --text-700: #3f464c;
+  --text-600: #5c646b;
+  --text-500: #767e85;
+  --text-inverse: #f7f8f9;
 
+  /* Lines */
+  --line: #e1e4e7;
+  --line-strong: #c8cfd4;
+  --line-subtle: #ebedef;
+
+  /* Primary action */
+  --action: #12181c;
+  --action-hover: #232b30;
+  --action-text: #ffffff;
+  --action-subtle: #eef0f2;
+
+  /* Status */
+  --success-700: #1c6142;
+  --success-100: #e9f2ec;
+  --success-border: #bfd8ca;
+  --warning-700: #7a4e10;
+  --warning-100: #fbf1e1;
+  --warning-border: #e6d0aa;
+  --danger-700: #93312c;
+  --danger-100: #faeae8;
+  --danger-border: #e6c0bc;
+  --info-700: #2a5478;
+  --info-100: #eaf1f7;
+  --info-border: #c0d3e2;
+
+  /* Sidebar internals */
+  --brand-muted: #a7afb4;
+  --brand-border: #2a3338;
+  --brand-hover: #1c2429;
+  --brand-selected: #1f282d;
+
+  /* Notice */
+  --notice-border: #e7d9ae;
+  --notice-surface: #fbf7ea;
+  --notice-text: #5e4a0c;
+
+  /* Chart */
+  --chart-grid: #e7eaed;
+  --chart-previous: #b4bcc2;
+  --chart-accent-blue: #3c6e96;
+  --chart-accent-green: #2e7a55;
+  --purple-surface: #eff0f4;
+  --purple-text: #4a4e63;
+
+  /* Extra roles used across the app */
+  --gold-text: #7a5b00;
+  --gold-border: #e0c98b;
+  --offwhite-hover: #fbfbfc;
+  --blue-border: #7ba3c4;
+  --green-border: #74a58d;
+  --row-text: #b4bcc2;
+  --table-divider: var(--line-subtle);
+  --activity-divider: var(--line-subtle);
+
+  /* Spacing: 4px base */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -46,31 +99,37 @@
   --space-10: 40px;
   --space-12: 48px;
 
-  --radius-sm: 6px;
-  --radius-control: 8px;
-  --radius-card: 12px;
-  --radius-dialog: 16px;
+  /* Radius: sharp console */
+  --radius-sm: 4px;
+  --radius-control: 6px;
+  --radius-card: 8px;
+  --radius-dialog: 12px;
   --radius-pill: 999px;
 
-  --shadow-card: 0 1px 2px rgb(20 22 20 / 4%), 0 8px 24px rgb(20 22 20 / 3%);
-  --shadow-popover: 0 12px 36px rgb(13 16 18 / 16%);
-  --focus-ring: 0 0 0 3px rgb(244 201 40 / 35%);
+  /* Elevation: borders first, shadow only for overlays */
+  --shadow-card: 0 1px 2px rgb(15 20 23 / 4%);
+  --shadow-popover: 0 16px 40px rgb(15 20 23 / 18%);
+  --focus-ring: 0 0 0 3px rgb(18 24 28 / 18%);
 
-  --font-size-xs: 0.75rem;
-  --font-size-sm: 0.875rem;
-  --font-size-md: 1rem;
-  --font-size-lg: 1.125rem;
-  --font-size-xl: 1.375rem;
-  --font-size-2xl: 1.75rem;
-  --font-size-display: clamp(2rem, 3vw, 2.5rem);
+  /* Type scale */
+  --font-size-xs: 0.6875rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-md: 0.875rem;
+  --font-size-lg: 1rem;
+  --font-size-xl: 1.125rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-display: clamp(1.375rem, 1.5vw, 1.5rem);
+  --font-size-body: 0.875rem;
 
-  --control-height: 44px;
-  --button-height: 42px;
-  --table-row-height: 52px;
-  --sidebar-width: 248px;
-  --transition-fast: 150ms ease;
-  --font-size-body: 1rem;
-  --content-max-width: 1600px;
+  /* Metrics */
+  --control-height: 40px;
+  --button-height: 40px;
+  --table-row-height: 48px;
+  --sidebar-width: 236px;
+  --topbar-height: 56px;
+  --content-max-width: 1440px;
+  --transition-fast: 140ms ease;
+  --transition-base: 180ms ease;
 }
 
 *,
@@ -88,7 +147,7 @@ body {
   margin: 0;
   min-width: 320px;
   font-family: inherit;
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-body);
   line-height: 1.5;
 }
 
@@ -108,13 +167,34 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold-600);
+  outline: 2px solid var(--text-950);
   outline-offset: 2px;
 }
 
+.sidebar :focus-visible,
+.toast :focus-visible {
+  outline-color: var(--gold-300);
+}
+
 ::selection {
-  color: var(--brand-950);
-  background: var(--gold-500);
+  color: var(--text-950);
+  background: var(--gold-100);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+table {
+  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {
