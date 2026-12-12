@@ -13,6 +13,7 @@ import {
 import {
   addMonths,
   branches,
+  initials,
   initialCheckins,
   initialMembers,
   initialTransactions,
@@ -21,6 +22,7 @@ import {
   parseIndonesianDate,
   products,
 } from "./data.js";
+import { can, demoUsers, roleLabel } from "./rbac.js";
 import logoUrl from "../assets/dm-fitness-logo.jpg";
 
 const pages = [
@@ -51,6 +53,7 @@ export default function App() {
     ? location.hash.slice(1)
     : "dashboard";
   const [page, setPage] = useState(initialPage);
+  const [userId, setUserId] = useState(demoUsers[0].id);
   const [branchId, setBranchId] = useState("veteran");
   const [members, setMembers] = useState(initialMembers);
   const [checkins, setCheckins] = useState(initialCheckins);
@@ -59,6 +62,7 @@ export default function App() {
   const [noticeVisible, setNoticeVisible] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
   const [memberModal, setMemberModal] = useState(null);
   const memberDialogRef = useRef(null);
   const [search, setSearch] = useState("");
@@ -81,7 +85,12 @@ export default function App() {
   });
   const pageRef = useRef(null);
   const menuTriggerRef = useRef(null);
+  const accountRef = useRef(null);
+  const accountTriggerRef = useRef(null);
   const toastTimer = useRef(null);
+  const sessionUser =
+    demoUsers.find((user) => user.id === userId) || demoUsers[0];
+  const visiblePages = pages.filter(([id]) => can(sessionUser, id));
 
   const notify = (message) => {
     setToast(message);
@@ -91,20 +100,42 @@ export default function App() {
 
   const navigate = (nextPage) => {
     if (!pages.some(([id]) => id === nextPage)) return;
+    if (!can(sessionUser, nextPage)) return;
     setPage(nextPage);
     setMenuOpen(false);
     history.replaceState(null, "", `#${nextPage}`);
     window.scrollTo({ top: 0, behavior: "auto" });
   };
 
+  const switchUser = (nextUser) => {
+    setUserId(nextUser.id);
+    setAccountOpen(false);
+    setMenuOpen(false);
+    if (!can(nextUser, "branches")) {
+      setBranchId(nextUser.branchId || "veteran");
+    }
+    if (!can(nextUser, page)) {
+      setPage("dashboard");
+      history.replaceState(null, "", "#dashboard");
+    }
+    notify(`Akun demo: ${nextUser.name} (${roleLabel(nextUser)}).`);
+    requestAnimationFrame(() => accountTriggerRef.current?.focus());
+  };
+
   useEffect(() => {
     const onHash = () => {
       const hash = location.hash.slice(1);
-      if (pages.some(([id]) => id === hash)) setPage(hash);
+      const currentUser = demoUsers.find((user) => user.id === userId);
+      if (pages.some(([id]) => id === hash) && can(currentUser, hash)) {
+        setPage(hash);
+      } else if (pages.some(([id]) => id === hash)) {
+        setPage("dashboard");
+        history.replaceState(null, "", "#dashboard");
+      }
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
-  }, []);
+  }, [userId]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -134,6 +165,25 @@ export default function App() {
       if (previous && menuTriggerRef.current) menuTriggerRef.current.focus();
     };
   }, [menuOpen]);
+
+  useEffect(() => {
+    if (!accountOpen) return;
+    const closeOnPointer = (event) => {
+      if (!accountRef.current?.contains(event.target)) setAccountOpen(false);
+    };
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") {
+        setAccountOpen(false);
+        accountTriggerRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", closeOnPointer);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnPointer);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [accountOpen]);
 
   useEffect(() => {
     pageRef.current?.focus({ preventScroll: true });
@@ -405,47 +455,76 @@ export default function App() {
             />
           </button>
         </div>
-        <div className="branch">
-          <span className="branch-mark" aria-hidden="true">
-            <Icon name="icon-location" size="sm" />
-          </span>
-          <label htmlFor="branch-select">
-            <small>LOKASI AKTIF</small>
-            <select
-              id="branch-select"
-              value={branchId}
-              onChange={(event) => {
-                setBranchId(event.target.value);
-                setMenuOpen(false);
-              }}
-              aria-label="Pilih cabang"
-            >
-              <option value="veteran">Veteran</option>
-              <option value="gajah-mada">Gajah Mada</option>
-              <option value="setiabudi">Setiabudi</option>
-            </select>
-          </label>
-          <Icon name="icon-chevron-down" className="branch-chevron" size="sm" />
-        </div>
-        <button
-          className="branch-compact"
-          type="button"
-          title={`Ganti cabang: ${selectedBranch.name}`}
-          aria-label={`Ganti cabang: ${selectedBranch.name}`}
-          onClick={() => {
-            setSidebarCollapsed(false);
-            requestAnimationFrame(() =>
-              document.querySelector("#branch-select")?.focus(),
-            );
-          }}
-        >
-          <span className="branch-mark" aria-hidden="true">
-            <Icon name="icon-location" size="sm" />
-          </span>
-        </button>
+        {can(sessionUser, "branches") ? (
+          <div className="branch">
+            <span className="branch-mark" aria-hidden="true">
+              <Icon name="icon-location" size="sm" />
+            </span>
+            <label htmlFor="branch-select">
+              <small>LOKASI AKTIF</small>
+              <select
+                id="branch-select"
+                value={branchId}
+                onChange={(event) => {
+                  setBranchId(event.target.value);
+                  setMenuOpen(false);
+                }}
+                aria-label="Pilih cabang"
+              >
+                <option value="veteran">Veteran</option>
+                <option value="gajah-mada">Gajah Mada</option>
+                <option value="setiabudi">Setiabudi</option>
+              </select>
+            </label>
+            <Icon
+              name="icon-chevron-down"
+              className="branch-chevron"
+              size="sm"
+            />
+          </div>
+        ) : (
+          <div className="branch branch--locked">
+            <span className="branch-mark" aria-hidden="true">
+              <Icon name="icon-location" size="sm" />
+            </span>
+            <div>
+              <small>LOKASI</small>
+              <strong>{selectedBranch.name}</strong>
+            </div>
+          </div>
+        )}
+        {can(sessionUser, "branches") ? (
+          <button
+            className="branch-compact"
+            type="button"
+            title={`Ganti cabang: ${selectedBranch.name}`}
+            aria-label={`Ganti cabang: ${selectedBranch.name}`}
+            onClick={() => {
+              setSidebarCollapsed(false);
+              requestAnimationFrame(() =>
+                document.querySelector("#branch-select")?.focus(),
+              );
+            }}
+          >
+            <span className="branch-mark" aria-hidden="true">
+              <Icon name="icon-location" size="sm" />
+            </span>
+          </button>
+        ) : (
+          <div
+            className="branch-compact branch-compact--static"
+            title={`Lokasi aktif: ${selectedBranch.name}`}
+            role="img"
+            aria-label={`Lokasi aktif: ${selectedBranch.name}`}
+          >
+            <span className="branch-mark" aria-hidden="true">
+              <Icon name="icon-location" size="sm" />
+            </span>
+          </div>
+        )}
         <nav className="nav" aria-label="Navigasi utama">
           <p>MENU</p>
-          {pages.map(([id, label, icon]) => (
+          {visiblePages.map(([id, label, icon]) => (
             <a
               key={id}
               href={`#${id}`}
@@ -467,19 +546,71 @@ export default function App() {
           ))}
         </nav>
         <div className="sidebar-bottom">
-          <div className="profile">
-            <b className="avatar gold">AR</b>
-            <span>
-              <strong>Andi Rahman</strong>
-              <small>Administrator</small>
-            </span>
+          <div className="profile-wrap" ref={accountRef}>
             <button
-              className="quiet"
-              aria-label="Menu profil"
-              onClick={() => notify("Menu profil belum tersedia.")}
+              className="profile"
+              type="button"
+              ref={accountTriggerRef}
+              aria-label={`Akun demo ${sessionUser.name}, ${roleLabel(sessionUser)}`}
+              aria-haspopup="true"
+              aria-expanded={accountOpen}
+              aria-controls={accountOpen ? "account-menu" : undefined}
+              onClick={() => setAccountOpen((value) => !value)}
             >
-              <Icon name="icon-more" />
+              <b
+                className={`avatar${sessionUser.role === "owner" ? " gold" : ""}`}
+              >
+                {initials(sessionUser.name)}
+              </b>
+              <span>
+                <strong>{sessionUser.name}</strong>
+                <small>{roleLabel(sessionUser)}</small>
+              </span>
+              <Icon
+                name="icon-chevron-down"
+                size="sm"
+                className="profile-chevron"
+              />
             </button>
+            {accountOpen && (
+              <div
+                className="account-menu"
+                id="account-menu"
+                role="group"
+                aria-label="Pilih akun demo"
+              >
+                <p>AKUN DEMO</p>
+                {demoUsers.map((user) => (
+                  <button
+                    key={user.id}
+                    type="button"
+                    className="account-row"
+                    aria-current={
+                      user.id === sessionUser.id ? "true" : undefined
+                    }
+                    onClick={() => switchUser(user)}
+                  >
+                    <b
+                      className={`avatar${user.role === "owner" ? " gold" : ""}`}
+                    >
+                      {initials(user.name)}
+                    </b>
+                    <span>
+                      <strong>{user.name}</strong>
+                      <small>
+                        {roleLabel(user)}
+                        {user.branchId
+                          ? ` · ${branches.find((branch) => branch.id === user.branchId)?.name ?? "Veteran"}`
+                          : " · Semua cabang"}
+                      </small>
+                    </span>
+                    {user.id === sessionUser.id && (
+                      <Icon name="icon-check" size="sm" />
+                    )}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </aside>
@@ -551,6 +682,7 @@ export default function App() {
                 branch={selectedBranch}
                 navigate={navigate}
                 checkins={checkins}
+                user={sessionUser}
               />
             )}
             {pageAvailable && page === "members" && (
@@ -628,10 +760,11 @@ export default function App() {
                 notify={notify}
                 branchId={branchId}
                 branchName={selectedBranch.name}
+                user={sessionUser}
               />
             )}
             {pageAvailable && page === "settings" && (
-              <SettingsView notify={notify} />
+              <SettingsView notify={notify} user={sessionUser} />
             )}
           </section>
         </div>

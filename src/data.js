@@ -344,18 +344,36 @@ export const initials = (name) =>
     .join("");
 export const statusClass = (status) =>
   status === "Aktif" ? "active" : status === "Expired" ? "expired" : "warn";
-export const getJakartaTime = () =>
-  new Intl.DateTimeFormat("id-ID", {
+export const getJakartaTime = (date = new Date()) =>
+  new Intl.DateTimeFormat("en-GB", {
     hour: "2-digit",
     minute: "2-digit",
+    hourCycle: "h23",
     timeZone: "Asia/Jakarta",
-  }).format(new Date());
+  }).format(date);
+export const getJakartaDate = (date = new Date()) => {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    timeZone: "Asia/Jakarta",
+  }).formatToParts(date);
+  const values = Object.fromEntries(
+    parts.map(({ type, value }) => [type, value]),
+  );
+  return `${values.year}-${values.month}-${values.day}`;
+};
 export const formatDate = (date, options) =>
   new Intl.DateTimeFormat("id-ID", { ...options, timeZone: "UTC" }).format(
     date,
   );
-export const getWeekDates = (offset) => {
-  const start = new Date(Date.UTC(2026, 11, 8 + offset * 7));
+export const getWeekDates = (offset, baseDate = new Date()) => {
+  const [year, month, day] = getJakartaDate(baseDate).split("-").map(Number);
+  const current = new Date(Date.UTC(year, month - 1, day));
+  const anchor = Date.UTC(2026, 11, 8);
+  const weekDelta =
+    Math.floor((current.getTime() - anchor) / 604800000) + offset;
+  const start = new Date(anchor + weekDelta * 604800000);
   return Array.from(
     { length: 7 },
     (_, day) => new Date(start.getTime() + day * 86400000),

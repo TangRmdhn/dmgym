@@ -97,6 +97,48 @@ test("dashboard uses a ruled metrics band and a collapsible nav rail", () => {
   assert.match(css, /grid-template-columns: 72px/);
 });
 
+test("demo roles gate navigation and owner-only analytics", () => {
+  const app = read("src/App.jsx");
+  const views = read("src/views.jsx");
+  const rbac = read("src/rbac.js");
+  assert.match(
+    app,
+    /visiblePages = pages\.filter\(\(\[id\]\) => can\(sessionUser, id\)\)/,
+  );
+  assert.match(app, /aria-label=\{`Akun demo/);
+  assert.match(app, /setBranchId\(nextUser\.branchId \|\| "veteran"\)/);
+  assert.match(rbac, /role: "owner"/);
+  assert.match(rbac, /role: "staff"/);
+  assert.match(rbac, /"reports"/);
+  assert.match(rbac, /"revenue"/);
+  assert.match(views, /const showRevenue = can\(user, "revenue"\)/);
+  assert.match(views, /if \(!can\(user, "reports"\)\) return null/);
+  assert.match(views, /const showUsers = can\(user, "users"\)/);
+  assert.match(views, /activity--wide/);
+  assert.match(views, /const showBranchSettings = can\(user, "branches"\)/);
+  assert.match(
+    views,
+    /if \(!can\(user, "revenue"\) && branchId !== "veteran"\) return null/,
+  );
+});
+
+test("schedule focuses the Jakarta current day and supports demo class entry", () => {
+  const views = read("src/views.jsx");
+  const css = read("styles.css");
+  assert.match(views, /getWeekDates\(weekOffset, now\)/);
+  assert.match(
+    views,
+    /className=\{`calendar-cell calendar-head\$\{index === todayIndex/,
+  );
+  assert.match(views, /WAKTU SEKARANG · WIB/);
+  assert.match(views, /className="class-dialog"/);
+  assert.match(views, /Kelas baru tersimpan selama sesi demo/);
+  assert.match(views, /Waktu tersebut sudah memiliki kelas demo/);
+  assert.match(css, /\.calendar-head\.today/);
+  assert.match(css, /\.calendar-day--quiet/);
+  assert.match(css, /\.class-time-context/);
+});
+
 test("branch switcher exposes only known branches and unavailable branch states", () => {
   const app = read("src/App.jsx");
   const data = read("src/data.js");

@@ -1,7 +1,9 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   branches,
   formatDate,
+  getJakartaDate,
+  getJakartaTime,
   getBranchMonthChange,
   getBranchRevenue,
   getWeekDates,
@@ -13,6 +15,7 @@ import {
   statusClass,
 } from "./data.js";
 import { Icon } from "./icons.jsx";
+import { can } from "./rbac.js";
 
 const PageHead = ({ title, action }) => (
   <div className="page-head">
@@ -57,12 +60,18 @@ const Trend = ({ children }) => (
   </small>
 );
 
-export function DashboardView({ branch, navigate, checkins }) {
+export function DashboardView({ branch, navigate, checkins, user }) {
   const [range, setRange] = useState("30");
   const period = revenuePeriods[range];
   const isVeteran = branch.id === "veteran";
-  const branchRevenue = getBranchRevenue(branch.id, "2026-12");
-  const branchRevenueChange = getBranchMonthChange(branch.id, "2026-12");
+  const showRevenue = can(user, "revenue");
+  const firstName = user.name.split(" ")[0];
+  const branchRevenue = showRevenue
+    ? getBranchRevenue(branch.id, "2026-12")
+    : null;
+  const branchRevenueChange = showRevenue
+    ? getBranchMonthChange(branch.id, "2026-12")
+    : null;
   const expiry = [
     ["Nadia Putri", "Bulanan", "Hari ini", "Hari ini", "warn"],
     ["Raka Mahendra", "3 bulan", "12 Des", "3 hari", "warn"],
@@ -70,7 +79,9 @@ export function DashboardView({ branch, navigate, checkins }) {
   ];
   return (
     <>
-      <PageHead title={isVeteran ? "Pagi, Andi" : `Ringkasan ${branch.name}`} />
+      <PageHead
+        title={isVeteran ? `Pagi, ${firstName}` : `Ringkasan ${branch.name}`}
+      />
       {isVeteran && (
         <div className="ops-shortcuts" aria-label="Tugas hari ini">
           <a
@@ -114,7 +125,7 @@ export function DashboardView({ branch, navigate, checkins }) {
           </a>
         </div>
       )}
-      <div className="metrics">
+      <div className={`metrics${showRevenue ? "" : " metrics--compact"}`}>
         {isVeteran ? (
           <>
             <Metric label="Member aktif" value="1.284" icon="icon-members">
@@ -127,17 +138,19 @@ export function DashboardView({ branch, navigate, checkins }) {
             >
               <Trend>12,1% dari Selasa lalu</Trend>
             </Metric>
-            <Metric
-              label={`Pendapatan ${branch.name}`}
-              value={
-                <span className="currency">
-                  Rp 42,8 <small>jt</small>
-                </span>
-              }
-              icon="icon-wallet"
-            >
-              <Trend>6,2% dibanding bulan lalu</Trend>
-            </Metric>
+            {showRevenue && (
+              <Metric
+                label={`Pendapatan ${branch.name}`}
+                value={
+                  <span className="currency">
+                    Rp 42,8 <small>jt</small>
+                  </span>
+                }
+                icon="icon-wallet"
+              >
+                <Trend>6,2% dibanding bulan lalu</Trend>
+              </Metric>
+            )}
             <Metric label="Habis dalam 7 hari" value="14" icon="icon-clock">
               <a
                 className="metric-link"
@@ -158,114 +171,120 @@ export function DashboardView({ branch, navigate, checkins }) {
               value={branch.activeMembers.toLocaleString("id-ID")}
               icon="icon-members"
             />
-            <Metric
-              label={`Pendapatan ${branch.name}`}
-              value={
-                <span className="currency">
-                  Rp {branchRevenue.toFixed(1).replace(".", ",")}{" "}
-                  <small>jt</small>
-                </span>
-              }
-              icon="icon-wallet"
-            >
-              {branchRevenueChange && <Trend>{branchRevenueChange}</Trend>}
-            </Metric>
+            {showRevenue && (
+              <Metric
+                label={`Pendapatan ${branch.name}`}
+                value={
+                  <span className="currency">
+                    Rp {branchRevenue.toFixed(1).replace(".", ",")}{" "}
+                    <small>jt</small>
+                  </span>
+                }
+                icon="icon-wallet"
+              >
+                {branchRevenueChange && <Trend>{branchRevenueChange}</Trend>}
+              </Metric>
+            )}
           </>
         )}
       </div>
       {isVeteran ? (
-        <div className="dash-grid">
-          <article className="panel revenue">
-            <div className="panel-head">
-              <div>
-                <h2>Pendapatan</h2>
+        <div className={`dash-grid${showRevenue ? "" : " dash-grid--single"}`}>
+          {showRevenue && (
+            <article className="panel revenue">
+              <div className="panel-head">
+                <div>
+                  <h2>Pendapatan</h2>
+                </div>
+                <label className="sr-only" htmlFor="chart-range">
+                  Rentang grafik
+                </label>
+                <select
+                  className="ui-select"
+                  id="chart-range"
+                  value={range}
+                  onChange={(event) => setRange(event.target.value)}
+                >
+                  <option value="30">30 hari</option>
+                  <option value="7">7 hari</option>
+                  <option value="12">12 bulan</option>
+                </select>
               </div>
-              <label className="sr-only" htmlFor="chart-range">
-                Rentang grafik
-              </label>
-              <select
-                className="ui-select"
-                id="chart-range"
-                value={range}
-                onChange={(event) => setRange(event.target.value)}
-              >
-                <option value="30">30 hari</option>
-                <option value="7">7 hari</option>
-                <option value="12">12 bulan</option>
-              </select>
-            </div>
-            <div className="legend">
-              <span>
-                <i className="dot gold-dot" />
-                Periode ini
-              </span>
-              <span>
-                <i className="dot gray-dot" />
-                Periode lalu
-              </span>
-              <b>{period.change}</b>
-            </div>
-            <p className="sr-only" id="revenue-summary">
-              Grafik pendapatan {branch.name}. Perubahan {period.change} dari
-              periode pembanding.
-            </p>
-            <div className="chart">
-              <div className="ylabels">
-                {period.values
-                  .slice()
-                  .reverse()
-                  .map((value) => (
-                    <span key={value}>{value}</span>
-                  ))}
+              <div className="legend">
+                <span>
+                  <i className="dot gold-dot" />
+                  Periode ini
+                </span>
+                <span>
+                  <i className="dot gray-dot" />
+                  Periode lalu
+                </span>
+                <b>{period.change}</b>
               </div>
-              <svg
-                viewBox="0 0 720 220"
-                preserveAspectRatio="none"
-                role="img"
-                aria-label="Grafik pendapatan"
-                aria-describedby="revenue-summary"
-              >
-                <defs>
-                  <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
-                    <stop
-                      offset="0"
-                      stopColor="var(--gold-500)"
-                      stopOpacity=".28"
-                    />
-                    <stop
-                      offset="1"
-                      stopColor="var(--gold-500)"
-                      stopOpacity="0"
-                    />
-                  </linearGradient>
-                </defs>
-                <g className="gridlines">
-                  <path d="M0 12H720M0 60H720M0 108H720M0 156H720M0 204H720" />
-                </g>
-                <path className="prev-line" d={period.previous} />
-                <path className="area" d={`${period.line}L720 204H0Z`} />
-                <path className="line" d={period.line} />
-              </svg>
-            </div>
-            <div className="xlabels">
-              {period.labels.map((label) => (
-                <span key={label}>{label}</span>
-              ))}
-            </div>
-            <div className="chart-foot">
-              <span>Veteran</span>
-              <a
-                href="#reports"
-                onClick={(event) => {
-                  event.preventDefault();
-                  navigate("reports");
-                }}
-              >
-                Laporan <Icon name="icon-arrow-right" size="sm" />
-              </a>
-            </div>
-          </article>
-          <article className="panel activity">
+              <p className="sr-only" id="revenue-summary">
+                Grafik pendapatan {branch.name}. Perubahan {period.change} dari
+                periode pembanding.
+              </p>
+              <div className="chart">
+                <div className="ylabels">
+                  {period.values
+                    .slice()
+                    .reverse()
+                    .map((value) => (
+                      <span key={value}>{value}</span>
+                    ))}
+                </div>
+                <svg
+                  viewBox="0 0 720 220"
+                  preserveAspectRatio="none"
+                  role="img"
+                  aria-label="Grafik pendapatan"
+                  aria-describedby="revenue-summary"
+                >
+                  <defs>
+                    <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+                      <stop
+                        offset="0"
+                        stopColor="var(--gold-500)"
+                        stopOpacity=".28"
+                      />
+                      <stop
+                        offset="1"
+                        stopColor="var(--gold-500)"
+                        stopOpacity="0"
+                      />
+                    </linearGradient>
+                  </defs>
+                  <g className="gridlines">
+                    <path d="M0 12H720M0 60H720M0 108H720M0 156H720M0 204H720" />
+                  </g>
+                  <path className="prev-line" d={period.previous} />
+                  <path className="area" d={`${period.line}L720 204H0Z`} />
+                  <path className="line" d={period.line} />
+                </svg>
+              </div>
+              <div className="xlabels">
+                {period.labels.map((label) => (
+                  <span key={label}>{label}</span>
+                ))}
+              </div>
+              <div className="chart-foot">
+                <span>Veteran</span>
+                <a
+                  href="#reports"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    navigate("reports");
+                  }}
+                >
+                  Laporan <Icon name="icon-arrow-right" size="sm" />
+                </a>
+              </div>
+            </article>
+          )}
+          <article
+            className={`panel activity${showRevenue ? "" : " activity--wide"}`}
+          >
             <div className="panel-head">
               <h2>Aktivitas terbaru</h2>
             </div>
@@ -300,11 +319,10 @@ export function DashboardView({ branch, navigate, checkins }) {
             </div>
           </article>
         </div>
-      ) : (
+      ) : showRevenue ? (
         <>
           <p className="branch-data-note">
-            Ringkasan terbatas pada jumlah member aktif dan pendapatan yang
-            tersedia.
+            Ringkasan terbatas pada data cabang yang tersedia.
           </p>
           <article className="panel branch-performance">
             <div className="panel-head">
@@ -332,6 +350,10 @@ export function DashboardView({ branch, navigate, checkins }) {
             </div>
           </article>
         </>
+      ) : (
+        <p className="branch-data-note">
+          Ringkasan cabang belum tersedia untuk akun ini.
+        </p>
       )}
       {isVeteran && (
         <div className="lower-grid">
@@ -926,8 +948,28 @@ export function ScheduleView({
   setFilter,
   notify,
 }) {
-  const days = getWeekDates(weekOffset);
-  const scheduleClasses = useMemo(
+  const [now, setNow] = useState(() => new Date());
+  const days = getWeekDates(weekOffset, now);
+  const today = getJakartaDate(now);
+  const todayIndex = days.findIndex(
+    (day) => day.toISOString().slice(0, 10) === today,
+  );
+  const defaultClassDate = days[todayIndex >= 0 ? todayIndex : 0]
+    .toISOString()
+    .slice(0, 10);
+  const [classModalOpen, setClassModalOpen] = useState(false);
+  const [addedClasses, setAddedClasses] = useState([]);
+  const [classForm, setClassForm] = useState({
+    name: "Zumba",
+    coach: "",
+    date: defaultClassDate,
+    time: getJakartaTime(),
+    capacity: "20",
+  });
+  const dialogRef = useRef(null);
+  const addTriggerRef = useRef(null);
+  const dialogWasOpen = useRef(false);
+  const baseScheduleClasses = useMemo(
     () =>
       schedule.map(([time, entries], rowIndex) => [
         time,
@@ -945,18 +987,138 @@ export function ScheduleView({
       ]),
     [filter],
   );
+  const scheduleClasses = useMemo(() => {
+    const rows = new Map(
+      baseScheduleClasses.map(([time, entries]) => [time, [...entries]]),
+    );
+    addedClasses.forEach((added) => {
+      const dayIndex = days.findIndex(
+        (day) => day.toISOString().slice(0, 10) === added.date,
+      );
+      if (dayIndex < 0 || (filter !== "all" && filter !== added.name)) return;
+      const time = added.time.replace(":", ".");
+      if (!rows.has(time)) rows.set(time, Array(7).fill(null));
+      rows.get(time)[dayIndex] = {
+        name: added.name,
+        coach: added.coach,
+        seats: `Kapasitas ${added.capacity}`,
+        color: added.color,
+      };
+    });
+    return [...rows.entries()].sort(
+      ([first], [second]) =>
+        Number(first.replace(".", "")) - Number(second.replace(".", "")),
+    );
+  }, [addedClasses, baseScheduleClasses, days, filter]);
   const weekLabel = `${formatDate(days[0], { day: "numeric" })}-${formatDate(days[6], { day: "numeric", month: "long", year: "numeric" })}`;
   const agendaIsEmpty = !scheduleClasses.some(([, entries]) =>
     entries.some(Boolean),
   );
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 15000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (classModalOpen && dialog && !dialog.open) {
+      dialog.showModal();
+      dialog.querySelector("select")?.focus();
+      dialogWasOpen.current = true;
+    } else if (!classModalOpen && dialogWasOpen.current) {
+      if (dialog?.open) dialog.close();
+      addTriggerRef.current?.focus();
+      dialogWasOpen.current = false;
+    }
+  }, [classModalOpen]);
+
+  const openClassDialog = () => {
+    const current = new Date();
+    setNow(current);
+    setClassForm({
+      name: "Zumba",
+      coach: "",
+      date: defaultClassDate,
+      time: getJakartaTime(current),
+      capacity: "20",
+    });
+    setClassModalOpen(true);
+  };
+
+  const updateClassForm = (field, value) =>
+    setClassForm((current) => ({ ...current, [field]: value }));
+
+  const submitClass = (event) => {
+    event.preventDefault();
+    const dayIndex = days.findIndex(
+      (day) => day.toISOString().slice(0, 10) === classForm.date,
+    );
+    if (dayIndex < 0) {
+      notify("Pilih tanggal dalam minggu yang sedang ditampilkan.");
+      return;
+    }
+    const timeSlot = classForm.time.replace(":", ".");
+    const hasExistingClass =
+      schedule.some(
+        ([time, entries]) => time === timeSlot && Boolean(entries[dayIndex]),
+      ) ||
+      addedClasses.some(
+        (item) => item.date === classForm.date && item.time === classForm.time,
+      );
+    if (hasExistingClass) {
+      notify("Waktu tersebut sudah memiliki kelas demo.");
+      return;
+    }
+    const [hours, minutes] = classForm.time.split(":").map(Number);
+    const sessionMinute = hours * 60 + minutes;
+    const hasCoachConflict =
+      schedule.some(([time, entries]) => {
+        const entry = entries[dayIndex];
+        if (!entry) return false;
+        const [, coach] = entry.split("|");
+        const [existingHour, existingMinute] = time.split(".").map(Number);
+        return (
+          coach === classForm.coach &&
+          Math.abs(sessionMinute - (existingHour * 60 + existingMinute)) < 60
+        );
+      }) ||
+      addedClasses.some((item) => {
+        if (item.date !== classForm.date || item.coach !== classForm.coach)
+          return false;
+        const [existingHour, existingMinute] = item.time.split(":").map(Number);
+        return (
+          Math.abs(sessionMinute - (existingHour * 60 + existingMinute)) < 60
+        );
+      });
+    if (hasCoachConflict) {
+      notify("Coach sudah memiliki kelas di waktu berdekatan.");
+      return;
+    }
+    const colors = {
+      Zumba: "gold",
+      "Yoga Flow": "blue",
+      Boxing: "purple",
+      Aerofitness: "green",
+    };
+    setAddedClasses((current) => [
+      ...current,
+      { ...classForm, color: colors[classForm.name] },
+    ]);
+    setFilter("all");
+    setClassModalOpen(false);
+    notify(`${classForm.name} ditambahkan ke jadwal demo.`);
+  };
+
   return (
     <>
       <PageHead
         title="Jadwal kelas"
         action={
           <button
+            ref={addTriggerRef}
             className="ui-button ui-button--secondary"
-            onClick={() => notify("Tambah kelas belum tersedia.")}
+            onClick={openClassDialog}
           >
             <Icon name="icon-plus" />
             Tambah kelas
@@ -985,6 +1147,25 @@ export function ScheduleView({
             Hari ini
           </button>
         </div>
+        <div className="schedule-now" aria-label="Waktu sekarang di WIB">
+          <span className="schedule-now-icon">
+            <Icon name="icon-clock" size="sm" />
+          </span>
+          <span>
+            <small>WAKTU SEKARANG · WIB</small>
+            <strong>
+              {new Intl.DateTimeFormat("id-ID", {
+                weekday: "long",
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+                timeZone: "Asia/Jakarta",
+              }).format(now)}
+              {" · "}
+              {getJakartaTime(now)}
+            </strong>
+          </span>
+        </div>
         <label className="sr-only" htmlFor="class-filter">
           Filter kelas
         </label>
@@ -1006,8 +1187,9 @@ export function ScheduleView({
           <div className="calendar-cell calendar-head">WAKTU</div>
           {days.map((day, index) => (
             <div
-              className={`calendar-cell calendar-head${weekOffset === 0 && index === 1 ? " today" : ""}`}
+              className={`calendar-cell calendar-head${index === todayIndex ? " today" : " calendar-day--quiet"}`}
               key={day.toISOString()}
+              aria-current={index === todayIndex ? "date" : undefined}
             >
               <span>
                 {formatDate(day, { weekday: "short" })
@@ -1018,10 +1200,17 @@ export function ScheduleView({
             </div>
           ))}
           {scheduleClasses.map(([time, entries], rowIndex) => (
-            <React.Fragment key={time}>
-              <div className="calendar-cell">{time}</div>
+            <React.Fragment key={`${time}-${rowIndex}`}>
+              <div
+                className={`calendar-cell calendar-time${time === getJakartaTime(now).replace(":", ".") ? " calendar-time--now" : ""}`}
+              >
+                {time}
+              </div>
               {entries.map((entry, dayIndex) => (
-                <div className="calendar-cell" key={`${time}-${dayIndex}`}>
+                <div
+                  className={`calendar-cell${dayIndex === todayIndex ? " calendar-day--today" : " calendar-day--quiet"}`}
+                  key={`${time}-${dayIndex}`}
+                >
                   {entry && (
                     <div className={`calendar-event ${entry.color}`}>
                       <strong>{entry.name}</strong>
@@ -1037,20 +1226,20 @@ export function ScheduleView({
         </div>
         <div className="schedule-agenda" aria-label="Agenda kelas mingguan">
           {days.map((day, dayIndex) => {
-            const classes = schedule.flatMap(([time, entries]) => {
+            const classes = scheduleClasses.flatMap(([time, entries]) => {
               const entry = entries[dayIndex];
-              if (!entry) return [];
-              const [name, coach, seats] = entry.split("|");
-              return filter === "all" || filter === name
-                ? [{ time, name, coach, seats }]
-                : [];
+              return entry ? [{ time, ...entry }] : [];
             });
             if (!classes.length) return null;
             return (
-              <section className="agenda-day" key={day.toISOString()}>
+              <section
+                className={`agenda-day${dayIndex === todayIndex ? " today" : " agenda-day--quiet"}`}
+                key={day.toISOString()}
+              >
                 <h3>
                   {formatDate(day, { weekday: "long" })},{" "}
                   {formatDate(day, { day: "numeric", month: "long" })}
+                  {dayIndex === todayIndex && <span>Hari ini</span>}
                 </h3>
                 {classes.map((item) => (
                   <div
@@ -1061,7 +1250,7 @@ export function ScheduleView({
                     <span>
                       <strong>{item.name}</strong>
                       <small>
-                        {item.coach} · {item.seats} peserta
+                        {item.coach} · {item.seats}
                       </small>
                     </span>
                   </div>
@@ -1074,11 +1263,154 @@ export function ScheduleView({
           )}
         </div>
       </div>
+      {classModalOpen && (
+        <dialog
+          ref={dialogRef}
+          className="class-dialog"
+          aria-labelledby="class-modal-title"
+          onCancel={(event) => {
+            event.preventDefault();
+            setClassModalOpen(false);
+          }}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setClassModalOpen(false);
+          }}
+        >
+          <form onSubmit={submitClass}>
+            <div className="modal-head">
+              <div>
+                <h2 id="class-modal-title">Tambah kelas</h2>
+                <p>Jadwalkan sesi baru di cabang Veteran.</p>
+              </div>
+              <button
+                type="button"
+                className="quiet"
+                aria-label="Tutup"
+                onClick={() => setClassModalOpen(false)}
+              >
+                <Icon name="icon-close" />
+              </button>
+            </div>
+            <div className="class-time-context">
+              <span className="class-time-mark">
+                <Icon name="icon-clock" size="sm" />
+              </span>
+              <span>
+                <small>WAKTU SEKARANG · WIB</small>
+                <strong>
+                  {new Intl.DateTimeFormat("id-ID", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                    timeZone: "Asia/Jakarta",
+                  }).format(now)}
+                  {" · "}
+                  {getJakartaTime(now)}
+                </strong>
+              </span>
+            </div>
+            <div className="form-grid class-form-grid">
+              <label>
+                Nama kelas
+                <select
+                  value={classForm.name}
+                  onChange={(event) =>
+                    updateClassForm("name", event.target.value)
+                  }
+                >
+                  <option>Zumba</option>
+                  <option>Yoga Flow</option>
+                  <option>Boxing</option>
+                  <option>Aerofitness</option>
+                </select>
+              </label>
+              <label>
+                Coach
+                <select
+                  required
+                  value={classForm.coach}
+                  onChange={(event) =>
+                    updateClassForm("coach", event.target.value)
+                  }
+                >
+                  <option value="" disabled>
+                    Pilih coach
+                  </option>
+                  <option>Maya</option>
+                  <option>Aditya</option>
+                  <option>Rina</option>
+                </select>
+              </label>
+              <label>
+                Tanggal
+                <input
+                  required
+                  type="date"
+                  value={classForm.date}
+                  onChange={(event) =>
+                    updateClassForm("date", event.target.value)
+                  }
+                />
+              </label>
+              <label>
+                Waktu mulai
+                <input
+                  required
+                  type="time"
+                  value={classForm.time}
+                  onChange={(event) =>
+                    updateClassForm("time", event.target.value)
+                  }
+                />
+              </label>
+              <label>
+                Kapasitas peserta
+                <input
+                  required
+                  min="1"
+                  max="60"
+                  type="number"
+                  value={classForm.capacity}
+                  onChange={(event) =>
+                    updateClassForm("capacity", event.target.value)
+                  }
+                />
+              </label>
+            </div>
+            <p className="class-form-note">
+              Kelas baru tersimpan selama sesi demo. Pilih tanggal dalam minggu
+              yang ditampilkan.
+            </p>
+            <div className="modal-actions">
+              <button
+                type="button"
+                className="ui-button ui-button--secondary"
+                onClick={() => setClassModalOpen(false)}
+              >
+                Batal
+              </button>
+              <button className="ui-button ui-button--primary">
+                <Icon name="icon-plus" />
+                Tambahkan kelas
+              </button>
+            </div>
+          </form>
+        </dialog>
+      )}
     </>
   );
 }
 
-export function ReportsView({ month, setMonth, notify, branchId, branchName }) {
+export function ReportsView({
+  month,
+  setMonth,
+  notify,
+  branchId,
+  branchName,
+  user,
+}) {
+  if (!can(user, "reports")) return null;
   const period = reportPeriods[month];
   const branchReport =
     branchId === "veteran"
@@ -1095,6 +1427,9 @@ export function ReportsView({ month, setMonth, notify, branchId, branchName }) {
     `${Math.abs(((current - previous) / previous) * 100)
       .toFixed(1)
       .replace(".", ",")}%`;
+
+  if (!can(user, "revenue") && branchId !== "veteran") return null;
+
   const reportHeader = (
     <PageHead
       title="Laporan"
@@ -1258,34 +1593,40 @@ function ReportStat({ label, value, change }) {
   );
 }
 
-export function SettingsView({ notify }) {
+export function SettingsView({ notify, user }) {
+  const showUsers = can(user, "users");
+  const showBranchSettings = can(user, "branches");
   return (
     <>
-      <PageHead title="Pengaturan cabang" />
+      <PageHead
+        title={showBranchSettings ? "Pengaturan cabang" : "Preferensi sistem"}
+      />
       <div className="settings-grid">
-        <article className="panel setting-card">
-          <h2>DM Fitness Veteran</h2>
-          <div className="ops-summary">
-            <div>
-              <span>Alamat</span>
-              <strong>Jl. Veteran No. 28, Jakarta</strong>
+        {showBranchSettings && (
+          <article className="panel setting-card">
+            <h2>DM Fitness Veteran</h2>
+            <div className="ops-summary">
+              <div>
+                <span>Alamat</span>
+                <strong>Jl. Veteran No. 28, Jakarta</strong>
+              </div>
+              <div>
+                <span>Jam operasional</span>
+                <strong>06.00-22.00</strong>
+              </div>
+              <div>
+                <span>Kapasitas member</span>
+                <strong>1.500 member</strong>
+              </div>
+              <div>
+                <span>Status cabang</span>
+                <strong>
+                  <span className="badge active">Aktif</span>
+                </strong>
+              </div>
             </div>
-            <div>
-              <span>Jam operasional</span>
-              <strong>06.00-22.00</strong>
-            </div>
-            <div>
-              <span>Kapasitas member</span>
-              <strong>1.500 member</strong>
-            </div>
-            <div>
-              <span>Status cabang</span>
-              <strong>
-                <span className="badge active">Aktif</span>
-              </strong>
-            </div>
-          </div>
-        </article>
+          </article>
+        )}
         <article className="panel setting-card">
           <h2>Preferensi sistem</h2>
           <button
@@ -1298,16 +1639,18 @@ export function SettingsView({ notify }) {
               <Icon name="icon-chevron-right" size="sm" />
             </span>
           </button>
-          <button
-            className="setting-row"
-            onClick={() => notify("Pengaturan pengguna belum tersedia.")}
-          >
-            Pengguna dan akses
-            <span>
-              Kelola
-              <Icon name="icon-chevron-right" size="sm" />
-            </span>
-          </button>
+          {showUsers && (
+            <button
+              className="setting-row"
+              onClick={() => notify("Pengaturan pengguna belum tersedia.")}
+            >
+              Pengguna dan akses
+              <span>
+                Kelola
+                <Icon name="icon-chevron-right" size="sm" />
+              </span>
+            </button>
+          )}
           <button
             className="setting-row"
             onClick={() => notify("Integrasi pembayaran belum tersedia.")}
