@@ -40,22 +40,21 @@ const SearchBox = ({ value, onChange, placeholder, label, className = "" }) => (
     />
   </label>
 );
-const Stat = ({ label, value, change, icon, color = "" }) => (
-  <article className="stat">
-    <div className="stat-heading">
+const Metric = ({ label, value, icon, children }) => (
+  <article className="metric">
+    <div className="metric-head">
       <span>{label}</span>
-      <b className={`metric-icon ${color}`} aria-hidden="true">
-        <Icon name={icon} />
-      </b>
+      <Icon name={icon} size="sm" />
     </div>
     <strong>{value}</strong>
-    {change && (
-      <small className="up">
-        <Icon name="icon-arrow-up-right" size="sm" />
-        <span>{change}</span>
-      </small>
-    )}
+    {children}
   </article>
+);
+const Trend = ({ children }) => (
+  <small className="up">
+    <Icon name="icon-arrow-up-right" size="sm" />
+    <span>{children}</span>
+  </small>
 );
 
 export function DashboardView({ branch, navigate, checkins }) {
@@ -115,48 +114,51 @@ export function DashboardView({ branch, navigate, checkins }) {
           </a>
         </div>
       )}
-      <div className="stats">
+      <div className="metrics">
         {isVeteran ? (
           <>
-            <Stat
-              label="Member aktif"
-              value="1.284"
-              change="8,4% dibanding bulan lalu"
-              icon="icon-members"
-            />
-            <Stat
+            <Metric label="Member aktif" value="1.284" icon="icon-members">
+              <Trend>8,4% dibanding bulan lalu</Trend>
+            </Metric>
+            <Metric
               label="Check-in hari ini"
               value={86 + Math.max(0, checkins.length - 4)}
-              change="12,1% dari Selasa lalu"
               icon="icon-checkin"
-              color="blue"
-            />
-            <Stat
+            >
+              <Trend>12,1% dari Selasa lalu</Trend>
+            </Metric>
+            <Metric
               label={`Pendapatan ${branch.name}`}
               value={
                 <span className="currency">
                   Rp 42,8 <small>jt</small>
                 </span>
               }
-              change="6,2% dibanding bulan lalu"
               icon="icon-wallet"
-              color="green"
-            />
-            <Stat
-              label="Habis dalam 7 hari"
-              value="14"
-              icon="icon-clock"
-              color="orange"
-            />
+            >
+              <Trend>6,2% dibanding bulan lalu</Trend>
+            </Metric>
+            <Metric label="Habis dalam 7 hari" value="14" icon="icon-clock">
+              <a
+                className="metric-link"
+                href="#members"
+                onClick={(event) => {
+                  event.preventDefault();
+                  navigate("members");
+                }}
+              >
+                Tinjau <Icon name="icon-arrow-right" size="sm" />
+              </a>
+            </Metric>
           </>
         ) : (
           <>
-            <Stat
+            <Metric
               label="Member aktif"
               value={branch.activeMembers.toLocaleString("id-ID")}
               icon="icon-members"
             />
-            <Stat
+            <Metric
               label={`Pendapatan ${branch.name}`}
               value={
                 <span className="currency">
@@ -164,10 +166,10 @@ export function DashboardView({ branch, navigate, checkins }) {
                   <small>jt</small>
                 </span>
               }
-              change={branchRevenueChange}
               icon="icon-wallet"
-              color="green"
-            />
+            >
+              {branchRevenueChange && <Trend>{branchRevenueChange}</Trend>}
+            </Metric>
           </>
         )}
       </div>
@@ -203,6 +205,10 @@ export function DashboardView({ branch, navigate, checkins }) {
               </span>
               <b>{period.change}</b>
             </div>
+            <p className="sr-only" id="revenue-summary">
+              Grafik pendapatan {branch.name}. Perubahan {period.change} dari
+              periode pembanding.
+            </p>
             <div className="chart">
               <div className="ylabels">
                 {period.values
@@ -217,11 +223,20 @@ export function DashboardView({ branch, navigate, checkins }) {
                 preserveAspectRatio="none"
                 role="img"
                 aria-label="Grafik pendapatan"
+                aria-describedby="revenue-summary"
               >
                 <defs>
                   <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#d9a316" stopOpacity=".28" />
-                    <stop offset="1" stopColor="#d9a316" stopOpacity="0" />
+                    <stop
+                      offset="0"
+                      stopColor="var(--gold-500)"
+                      stopOpacity=".28"
+                    />
+                    <stop
+                      offset="1"
+                      stopColor="var(--gold-500)"
+                      stopOpacity="0"
+                    />
                   </linearGradient>
                 </defs>
                 <g className="gridlines">

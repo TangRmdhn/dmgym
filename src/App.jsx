@@ -58,6 +58,7 @@ export default function App() {
   const [toast, setToast] = useState("");
   const [noticeVisible, setNoticeVisible] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [memberModal, setMemberModal] = useState(null);
   const memberDialogRef = useRef(null);
   const [search, setSearch] = useState("");
@@ -356,7 +357,7 @@ export default function App() {
   const pageAvailable = isBranchPageAvailable(selectedBranch.id, page);
 
   return (
-    <div className="shell">
+    <div className={`shell${sidebarCollapsed ? " rail" : ""}`}>
       <aside
         className={`sidebar${menuOpen ? " open" : ""}`}
         id="sidebar"
@@ -372,20 +373,38 @@ export default function App() {
         >
           <Icon name="icon-close" />
         </button>
-        <a
-          className="brand"
-          href="#dashboard"
-          onClick={(event) => {
-            event.preventDefault();
-            navigate("dashboard");
-          }}
-        >
-          <img src={logoUrl} alt="" />
-          <span>
-            <strong>DM FITNESS</strong>
-            <small>GYM MANAGEMENT</small>
-          </span>
-        </a>
+        <div className="sidebar-head">
+          <a
+            className="brand"
+            href="#dashboard"
+            onClick={(event) => {
+              event.preventDefault();
+              navigate("dashboard");
+            }}
+          >
+            <img src={logoUrl} alt="" />
+            <span>
+              <strong>DM FITNESS</strong>
+              <small>GYM MANAGEMENT</small>
+            </span>
+          </a>
+          <button
+            className="rail-toggle"
+            type="button"
+            aria-label={
+              sidebarCollapsed ? "Lebarkan navigasi" : "Ciutkan navigasi"
+            }
+            aria-controls="sidebar"
+            aria-expanded={!sidebarCollapsed}
+            onClick={() => setSidebarCollapsed((value) => !value)}
+          >
+            <Icon
+              name={
+                sidebarCollapsed ? "icon-chevron-right" : "icon-chevron-left"
+              }
+            />
+          </button>
+        </div>
         <div className="branch">
           <span className="branch-mark" aria-hidden="true">
             <Icon name="icon-location" size="sm" />
@@ -408,6 +427,22 @@ export default function App() {
           </label>
           <Icon name="icon-chevron-down" className="branch-chevron" size="sm" />
         </div>
+        <button
+          className="branch-compact"
+          type="button"
+          title={`Ganti cabang: ${selectedBranch.name}`}
+          aria-label={`Ganti cabang: ${selectedBranch.name}`}
+          onClick={() => {
+            setSidebarCollapsed(false);
+            requestAnimationFrame(() =>
+              document.querySelector("#branch-select")?.focus(),
+            );
+          }}
+        >
+          <span className="branch-mark" aria-hidden="true">
+            <Icon name="icon-location" size="sm" />
+          </span>
+        </button>
         <nav className="nav" aria-label="Navigasi utama">
           <p>MENU</p>
           {pages.map(([id, label, icon]) => (
@@ -415,6 +450,7 @@ export default function App() {
               key={id}
               href={`#${id}`}
               data-view={id}
+              title={label}
               className={page === id ? "active" : ""}
               aria-current={page === id ? "page" : undefined}
               onClick={(event) => {
@@ -423,7 +459,7 @@ export default function App() {
               }}
             >
               <Icon name={icon} />
-              {label}
+              <span className="nav-label">{label}</span>
               {id === "members" && (
                 <i>{selectedBranch.activeMembers.toLocaleString("id-ID")}</i>
               )}
@@ -454,7 +490,7 @@ export default function App() {
           onClick={() => setMenuOpen(false)}
         />
       )}
-      <main className="main" inert={menuOpen ? "" : undefined}>
+      <main className="main" inert={menuOpen || undefined}>
         <header className="topbar">
           <button
             ref={menuTriggerRef}

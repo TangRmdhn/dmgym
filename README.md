@@ -8,6 +8,8 @@ Nama, transaksi, jadwal, dan angka pada aplikasi adalah contoh. Perubahan berlak
 
 Pemilih cabang menyediakan ringkasan jumlah member dan pendapatan yang tersedia untuk Veteran, Gajah Mada, dan Setiabudi. Rincian operasional selain Veteran belum tersedia.
 
+Navigasi dapat diciutkan menjadi rail ikon pada layar 1200px ke atas. Di bawah 1024px navigasi menjadi drawer.
+
 ## Menjalankan lokal
 
 ```sh

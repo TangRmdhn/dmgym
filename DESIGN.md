@@ -17,6 +17,7 @@ A working console, not a promotional poster. Cool neutral canvas, ink shell, thi
 - Structure is carried by 1px borders and surface changes, not by drop shadows. Shadows are reserved for overlays (dialog, toast).
 - Primary actions are solid ink (`#12181C`) with white text. Gold is never used as small text on white; it marks active navigation, brand marks, and keylines only.
 - No hover lift, no backdrop blur, no decorative gradients. State changes are background, border and color only.
+- Active navigation is a full-bleed ruled row: raised ink, 1px top and bottom keylines, white label, gold icon. No left accent rail.
 - No emoji and no text-glyph icons. React renders icons from stroked SVG paths in `src/icons.jsx`; keep them synchronized with `assets/icons.svg`. No em or en dashes in UI copy.
 
 ### Palette
@@ -52,6 +53,9 @@ Semantic states: success `#1C6142` on `#E9F2EC`, warning `#7A4E10` on `#FBF1E1`,
 - Hit targets stay at least 36px for compact icon actions and 40px for primary controls.
 - Establish one clear heading and one primary action per view. Put task actions before secondary charts.
 - On narrow screens, convert calendar schedules to an agenda/list and keep primary actions reachable without horizontal page scrolling.
+- Breakpoints: drawer below 1024px, compact tablet from 1024 to 1199px (2x2 metrics, stacked dashboard grids), full shell at 1200px and up. The sidebar can collapse manually to a 72px icon rail at 1200px and up.
+- Dashboard KPIs share one ruled metrics band with hairline dividers. Icons are inline and muted, never tinted chips, and the expiring-membership cell carries a direct action link.
+- On coarse pointers, navigation rows and compact controls grow to 44px.
 
 ## Interaction and accessibility
 

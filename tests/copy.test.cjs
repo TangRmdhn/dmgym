@@ -39,9 +39,9 @@ test("historical design directions point to current Ink and Steel rules", () => 
 test("aria-hidden nodes contain no text glyphs", () => {
   for (const name of ["src/App.jsx", "src/views.jsx", "src/icons.jsx"]) {
     const source = read(name);
-    assert.match(source, /aria-hidden="true"/);
     assert.doesNotMatch(source, /aria-hidden="true"[^>]*>\s*[^<{\s]/);
   }
+  assert.match(read("src/icons.jsx"), /aria-hidden="true"/);
 });
 
 test("standalone icon sprite and React icon map stay in sync", () => {
@@ -80,6 +80,21 @@ test("dashboard alone contains the sample-data notice", () => {
   const app = read("src/App.jsx");
   assert.match(app, /page === "dashboard" && noticeVisible/);
   assert.match(app, /Data contoh/);
+});
+
+test("dashboard uses a ruled metrics band and a collapsible nav rail", () => {
+  const app = read("src/App.jsx");
+  const views = read("src/views.jsx");
+  const css = read("styles.css");
+  assert.match(views, /className="metrics"/);
+  assert.match(views, /className="metric-link"/);
+  assert.doesNotMatch(views, /className="stats"/);
+  assert.match(app, /className="nav-label"/);
+  assert.match(app, /sidebarCollapsed/);
+  assert.match(app, /aria-expanded=\{!sidebarCollapsed\}/);
+  assert.match(app, /className="branch-compact"/);
+  assert.match(css, /\.shell\.rail \{/);
+  assert.match(css, /grid-template-columns: 72px/);
 });
 
 test("branch switcher exposes only known branches and unavailable branch states", () => {
