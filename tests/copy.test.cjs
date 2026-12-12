@@ -5,7 +5,12 @@ const test = require("node:test");
 const read = (name) =>
   fs.readFileSync(new URL(`../${name}`, `file://${__filename}`), "utf8");
 
-const UI_SOURCES = ["index.html", "app.js", "assets/asset-preview.html"];
+const UI_SOURCES = [
+  "index.html",
+  "src/App.jsx",
+  "src/views.jsx",
+  "src/icons.jsx",
+];
 
 // Glyph ranges that read as emoji, dingbats, geometric shapes or arrows.
 // A `·` separator, hyphen and plain punctuation stay allowed.
@@ -24,7 +29,7 @@ test("UI copy has no em dash, en dash, ideographic space or glyph icons", () => 
   assert.deepEqual(offenders, []);
 });
 
-test("legacy design directions point to current Ink and Steel rules", () => {
+test("historical design directions point to current Ink and Steel rules", () => {
   const source = read("design-directions.md");
   assert.match(source, /historis/i);
   assert.match(source, /Ink & Steel/);
@@ -32,64 +37,58 @@ test("legacy design directions point to current Ink and Steel rules", () => {
 });
 
 test("aria-hidden nodes contain no text glyphs", () => {
-  const offenders = [];
-  for (const name of ["index.html", "assets/asset-preview.html"]) {
+  for (const name of ["src/App.jsx", "src/views.jsx", "src/icons.jsx"]) {
     const source = read(name);
-    for (const match of source.matchAll(/aria-hidden="true"[^>]*>([^<]+)</g)) {
-      const text = match[1].trim();
-      if (text) offenders.push(`${name}: aria-hidden text "${text}"`);
-    }
-  }
-  assert.deepEqual(offenders, []);
-});
-
-test("every icon reference resolves to an inline sprite symbol", () => {
-  for (const name of ["index.html", "assets/asset-preview.html"]) {
-    const source = read(name);
-    const symbols = new Set(
-      [...source.matchAll(/<symbol id="([^"]+)"/g)].map((match) => match[1]),
-    );
-    assert.ok(symbols.size > 20, `${name} should inline the icon sprite`);
-    const missing = [...source.matchAll(/<use href="#([^"]+)"/g)]
-      .map((match) => match[1])
-      .filter((id) => !symbols.has(id));
-    assert.deepEqual(missing, [], `${name} has unresolved icons`);
+    assert.match(source, /aria-hidden="true"/);
+    assert.doesNotMatch(source, /aria-hidden="true"[^>]*>\s*[^<{\s]/);
   }
 });
 
-test("standalone and inline icon sprites stay in sync", () => {
-  const inline = read("index.html");
+test("standalone icon sprite and React icon map stay in sync", () => {
   const standalone = read("assets/icons.svg");
-  const symbols = (source) =>
-    new Map(
-      [...source.matchAll(/<symbol id="([^"]+)"[^>]*>[\s\S]*?<\/symbol>/g)]
-        .map((match) => [match[1], match[0]])
-        .sort(([left], [right]) => left.localeCompare(right)),
-    );
-  assert.deepEqual(symbols(standalone), symbols(inline));
-  assert.deepEqual(symbols(read("assets/asset-preview.html")), symbols(inline));
-});
-
-test("UI asset catalog resolves every icon in its inline sprite", () => {
-  const source = read("assets/asset-preview.html");
-  const symbols = new Set(
-    [...source.matchAll(/<symbol id="([^"]+)"/g)].map((match) => match[1]),
+  const reactIcons = read("src/icons.jsx");
+  const names = (source, pattern) =>
+    [...source.matchAll(pattern)].map((match) => match[1]).sort();
+  assert.deepEqual(
+    names(standalone, /<symbol id="([^"]+)"/g),
+    names(reactIcons, /"(icon-[a-z-]+)"\s*:/g),
   );
-  const missing = [...source.matchAll(/<use href="#([^"]+)"/g)]
-    .map((match) => match[1])
-    .filter((id) => !symbols.has(id));
-  assert.deepEqual(missing, []);
+  const catalog = read("assets/asset-preview.html");
+  assert.deepEqual(
+    names(standalone, /<symbol id="([^"]+)"/g),
+    names(catalog, /<symbol id="([^"]+)"/g),
+  );
 });
 
-test("app.js icon helpers only reference existing sprite symbols", () => {
-  const html = read("index.html");
-  const js = read("app.js");
-  const symbols = new Set(
-    [...html.matchAll(/<symbol id="([^"]+)"/g)].map((match) => match[1]),
+test("view icon references exist in React icon map", () => {
+  const source = read("src/views.jsx") + read("src/App.jsx");
+  const icons = new Set(
+    [...read("src/icons.jsx").matchAll(/"(icon-[a-z-]+)"\s*:/g)].map(
+      (match) => match[1],
+    ),
   );
   const used = new Set(
-    [...js.matchAll(/["'](icon-[a-z-]+)["']/g)].map((match) => match[1]),
+    [...source.matchAll(/name="(icon-[a-z-]+)"/g)].map((match) => match[1]),
   );
-  const missing = [...used].filter((id) => !symbols.has(id));
-  assert.deepEqual(missing, []);
+  assert.deepEqual(
+    [...used].filter((name) => !icons.has(name)),
+    [],
+  );
+});
+
+test("dashboard alone contains the sample-data notice", () => {
+  const app = read("src/App.jsx");
+  assert.match(app, /page === "dashboard" && noticeVisible/);
+  assert.match(app, /Data contoh/);
+});
+
+test("branch switcher exposes only known branches and unavailable branch states", () => {
+  const app = read("src/App.jsx");
+  const data = read("src/data.js");
+  const views = read("src/views.jsx");
+  assert.match(app, /id="branch-select"[\s\S]*aria-label="Pilih cabang"/);
+  for (const branch of ["Veteran", "Gajah Mada", "Setiabudi"]) {
+    assert.ok(data.includes(`name: "${branch}"`), `missing branch ${branch}`);
+  }
+  assert.match(views, /Data belum tersedia/);
 });

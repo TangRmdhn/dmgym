@@ -2,10 +2,11 @@ const globals = require("globals");
 
 module.exports = [
   {
-    files: ["app.js"],
+    files: ["src/**/*.{js,jsx}"],
     languageOptions: {
       ecmaVersion: "latest",
-      sourceType: "script",
+      sourceType: "module",
+      parserOptions: { ecmaFeatures: { jsx: true } },
       globals: globals.browser,
     },
     rules: {

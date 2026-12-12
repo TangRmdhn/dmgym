@@ -17,7 +17,7 @@ A working console, not a promotional poster. Cool neutral canvas, ink shell, thi
 - Structure is carried by 1px borders and surface changes, not by drop shadows. Shadows are reserved for overlays (dialog, toast).
 - Primary actions are solid ink (`#12181C`) with white text. Gold is never used as small text on white; it marks active navigation, brand marks, and keylines only.
 - No hover lift, no backdrop blur, no decorative gradients. State changes are background, border and color only.
-- No emoji and no text-glyph icons. Every icon is a stroked SVG symbol from the inline sprite. No em or en dashes in UI copy.
+- No emoji and no text-glyph icons. React renders icons from stroked SVG paths in `src/icons.jsx`; keep them synchronized with `assets/icons.svg`. No em or en dashes in UI copy.
 
 ### Palette
 
@@ -55,12 +55,12 @@ Semantic states: success `#1C6142` on `#E9F2EC`, warning `#7A4E10` on `#FBF1E1`,
 
 ## Interaction and accessibility
 
-- Mark every simulated or unavailable action before and after interaction. Never label sample data as live.
+- Keep one quiet sample-data notice on the dashboard. Give unavailable actions clear feedback when selected; never label sample data as live.
 - Give each control an explicit label; use landmark names, `aria-current` for active navigation, table header scopes, and dialog labels.
 - Keep keyboard focus visible with a 2px outline and offset; focus inside the ink shell uses a gold outline.
 - Color is never the only carrier of status. Preserve reduced-motion preferences.
 - Search, empty, no-result, disabled, success and unavailable states use concise, specific feedback.
-- A placeholder-looking element must either work or be visibly marked as unavailable/demo-only.
+- A placeholder-looking element must either work or clearly explain unavailable action when selected.
 
 ## Evidence and limits
 

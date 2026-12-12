@@ -1,10 +1,12 @@
-# DM Fitness: Wireframe Operasional
+# DM Fitness: Operasional
 
-Wireframe statis berbahasa Indonesia untuk operasional gym multi-cabang. Antarmuka mencakup dashboard, member, check-in, POS, jadwal kelas, laporan, dan pengaturan.
+Prototype statis berbahasa Indonesia untuk operasional gym multi-cabang. Antarmuka mencakup dashboard, member, check-in, POS, jadwal kelas, laporan, dan pengaturan. Dibangun dengan React dan Vite.
 
 ## Demo
 
-Semua nama, transaksi, jadwal, dan angka di halaman adalah data simulasi. Tidak ada backend, penyimpanan permanen, pemrosesan pembayaran, pemindaian QR, atau integrasi WhatsApp.
+Nama, transaksi, jadwal, dan angka pada aplikasi adalah contoh. Perubahan berlaku di sesi browser saja. Tidak ada backend, penyimpanan permanen, pemrosesan pembayaran, pemindaian QR, atau integrasi WhatsApp.
+
+Pemilih cabang menyediakan ringkasan jumlah member dan pendapatan yang tersedia untuk Veteran, Gajah Mada, dan Setiabudi. Rincian operasional selain Veteran belum tersedia.
 
 ## Menjalankan lokal
 
@@ -13,13 +15,15 @@ npm ci
 npm run dev
 ```
 
-`npm run dev` menjalankan server statis tanpa dependency di `http://127.0.0.1:4173/`. `index.html` juga dapat dibuka langsung dari filesystem karena sprite ikon ditanam di halaman.
+`npm run dev` menjalankan Vite di `http://127.0.0.1:5173/dmgym/`. Hasil build memakai jalur yang sama untuk GitHub Pages.
 
 Perintah lain:
 
 ```sh
 npm test    # node --test, termasuk guard copy dan ikon
 npm run lint
+npm run build # hasil statis ada di dist/
+npm run preview # tinjau hasil build lokal
 ```
 
 ## Sistem visual
@@ -28,7 +32,7 @@ Arah visual "Ink & Steel": shell ink, kanvas netral dingin, garis tipis sebagai 
 
 ## GitHub Pages
 
-Setelah workflow **Deploy DM Gym wireframe to GitHub Pages** aktif, setiap push ke `main` menerbitkan `index.html`, JavaScript, CSS, dan aset statis. Proposal dan berkas sandbox tidak termasuk dalam deployment.
+Workflow **Deploy DM Gym wireframe to GitHub Pages** membangun `dist/`, lalu menerbitkan hasil statis ke GitHub Pages. Proposal dan berkas sandbox tidak termasuk dalam deployment.
 
 ## Lisensi dan brand
 

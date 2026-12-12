@@ -2,29 +2,38 @@
   "name": "dm-gym-wireframe",
   "version": "1.1.0",
   "private": true,
+  "type": "module",
   "description": "Static operational wireframe for DM Gym",
   "scripts": {
     "prepare": "husky",
-    "dev": "node scripts/serve.mjs",
-    "start": "node scripts/serve.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "start": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
     "lint": "eslint .",
-    "test": "node --check app.js && node --test tests/wireframe.test.cjs tests/copy.test.cjs",
+    "test": "node --test tests/*.test.cjs",
     "bump": "node scripts/bump-version.mjs"
   },
   "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^9.39.2",
     "globals": "^16.5.0",
     "husky": "^9.1.7",
     "lint-staged": "^16.2.7",
-    "prettier": "^3.7.4"
+    "prettier": "^3.7.4",
+    "vite": "^8.4.2"
   },
   "lint-staged": {
-    "*.{js,cjs,mjs}": [
+    "*.{js,cjs,mjs,jsx}": [
       "eslint --fix",
       "prettier --write"
     ],
     "*.{json,md,yml,yaml}": [
       "prettier --write"
     ]
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }
