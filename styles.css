@@ -777,6 +777,13 @@ h1 {
   text-underline-offset: 2px;
 }
 
+.panel-count {
+  color: var(--text-600);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .demo-status {
   padding: 3px 6px;
   border: 1px solid var(--line);
@@ -1205,38 +1212,6 @@ h1 {
 }
 
 /* ---------- Members ---------- */
-.compact-stats {
-  margin-bottom: 12px;
-}
-
-.mini-stat {
-  display: grid;
-  min-height: 84px;
-  align-content: center;
-  gap: 2px;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  background: var(--surface);
-}
-
-.mini-stat span,
-.mini-stat small {
-  color: var(--text-600);
-  font-size: 12px;
-}
-
-.mini-stat strong {
-  font-size: 21px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
-}
-
-.mini-stat small.up {
-  color: var(--success-700);
-}
-
 .table-panel .table-footer {
   border-top: 1px solid var(--line);
 }
@@ -1377,16 +1352,20 @@ h1 {
 }
 
 .log-list {
-  padding: 0 14px 8px;
+  padding: 0 0 4px;
 }
 
 .log-row {
   display: grid;
   align-items: center;
-  padding: 10px 0;
+  padding: 11px 14px;
   border-bottom: 1px solid var(--table-divider);
-  grid-template-columns: 30px minmax(0, 1fr) auto;
-  gap: 10px;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 12px;
+}
+
+.log-row:hover {
+  background: var(--surface-muted);
 }
 
 .log-row:last-child {
@@ -1394,9 +1373,20 @@ h1 {
 }
 
 .log-row time {
-  color: var(--text-600);
-  font-size: 11px;
+  color: var(--text-700);
+  font-size: 12px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
+}
+
+.log-person {
+  min-width: 0;
+}
+
+.log-person small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .check-summary {
@@ -2513,11 +2503,6 @@ dialog::backdrop {
 
   .sparkline {
     display: none;
-  }
-
-  .mini-stat {
-    min-height: 78px;
-    padding: 10px;
   }
 
   .chart {

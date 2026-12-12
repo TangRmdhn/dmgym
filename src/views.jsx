@@ -477,8 +477,13 @@ export function MembersView({
           </button>
         }
       />
-      <div className="stats compact-stats">
-        <MiniStat label="Total member" value="1.284" detail="+32 bulan ini" />
+      <div className="metrics">
+        <MiniStat
+          label="Total member"
+          value="1.284"
+          detail="+32 bulan ini"
+          tone="up"
+        />
         <MiniStat label="Aktif" value="1.106" detail="86,1% dari total" />
         <MiniStat
           label="Segera habis"
@@ -585,13 +590,15 @@ export function MembersView({
     </>
   );
 }
-function MiniStat({ label, value, detail }) {
+function MiniStat({ label, value, detail, tone }) {
   return (
-    <div className="mini-stat">
-      <span>{label}</span>
+    <article className="metric">
+      <div className="metric-head">
+        <span>{label}</span>
+      </div>
       <strong>{value}</strong>
-      <small>{detail}</small>
-    </div>
+      <small className={tone}>{detail}</small>
+    </article>
   );
 }
 
@@ -655,9 +662,10 @@ export function CheckinView({
               )
             )}
           </article>
-          <article className="panel">
+          <article className="panel log-panel">
             <div className="panel-head">
               <h2>Check-in terbaru</h2>
+              <span className="panel-count">{visibleLog.length} kunjungan</span>
             </div>
             <div className="log-list">
               {visibleLog.map((member, index) => (
@@ -665,12 +673,12 @@ export function CheckinView({
                   className="log-row"
                   key={`${member.name}-${member.time}-${index}`}
                 >
-                  <Avatar name={member.name} />
-                  <span>
+                  <time>{member.time}</time>
+                  <span className="log-person">
                     <b>{member.name}</b>
                     <small>{member.plan}</small>
                   </span>
-                  <time>{member.time}</time>
+                  <Status value={member.status} />
                 </div>
               ))}
             </div>
